@@ -9,6 +9,8 @@ import com.buap.reboot.R
 import com.buap.reboot.databinding.ActivityRegistroBinding
 import com.buap.reboot.presentacion.comun.ActividadBase
 import com.buap.reboot.presentacion.comun.FabricaViewModel
+import com.buap.reboot.presentacion.comun.aplicarMascaraTelefono
+import com.buap.reboot.presentacion.comun.textoSoloDigitos
 
 class RegistroActivity : ActividadBase() {
 
@@ -29,12 +31,13 @@ class RegistroActivity : ActividadBase() {
         binding.campoPreguntaSeguridad.setAdapter(
             ArrayAdapter(this, android.R.layout.simple_list_item_1, resources.getStringArray(R.array.preguntas_seguridad))
         )
+        binding.campoTelefono.aplicarMascaraTelefono()
 
         binding.botonCrearCuenta.setOnClickListener {
             viewModel.registrar(
                 nombreCompleto = binding.campoNombre.text?.toString().orEmpty(),
                 correo = binding.campoCorreo.text?.toString().orEmpty(),
-                telefono = binding.campoTelefono.text?.toString().orEmpty(),
+                telefono = binding.campoTelefono.textoSoloDigitos(),
                 preguntaSeguridad = binding.campoPreguntaSeguridad.text?.toString().orEmpty(),
                 respuestaSeguridad = binding.campoRespuestaSeguridad.text?.toString().orEmpty(),
                 contrasena = binding.campoContrasena.text?.toString().orEmpty(),

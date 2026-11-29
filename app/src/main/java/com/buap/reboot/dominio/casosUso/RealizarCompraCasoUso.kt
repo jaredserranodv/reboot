@@ -1,10 +1,12 @@
 package com.buap.reboot.dominio.casosUso
 
+import com.buap.reboot.dominio.modelo.DatosPago
 import com.buap.reboot.dominio.modelo.EstadoTransaccion
 import com.buap.reboot.dominio.modelo.Notificacion
 import com.buap.reboot.dominio.modelo.Transaccion
 import com.buap.reboot.dominio.modelo.TipoNotificacion
 import com.buap.reboot.dominio.repositorio.RepositorioArticulos
+import com.buap.reboot.dominio.repositorio.RepositorioMetodosPago
 import com.buap.reboot.dominio.repositorio.RepositorioNotificaciones
 import com.buap.reboot.dominio.repositorio.RepositorioTransacciones
 import com.buap.reboot.nucleo.Resultado
@@ -14,25 +16,35 @@ import com.buap.reboot.nucleo.Validadores
 class RealizarCompraCasoUso(
     private val repositorioArticulos: RepositorioArticulos,
     private val repositorioTransacciones: RepositorioTransacciones,
-    private val repositorioNotificaciones: RepositorioNotificaciones
+    private val repositorioNotificaciones: RepositorioNotificaciones,
+    private val repositorioMetodosPago: RepositorioMetodosPago
 ) {
     fun ejecutar(
         idArticulo: Long,
         idComprador: Long,
-        numeroTarjeta: String,
-        fechaVencimiento: String,
-        cvv: String,
+        datosPago: DatosPago,
         direccionEnvio: String,
         fecha: String
     ): Resultado<Transaccion> {
-        if (!Validadores.esNumeroTarjetaValido(numeroTarjeta)) {
-            return Resultado.Error("Numero de tarjeta invalido")
-        }
-        if (!Validadores.esFechaVencimientoValida(fechaVencimiento)) {
-            return Resultado.Error("Fecha de vencimiento invalida")
-        }
-        if (!Validadores.esCvvValido(cvv)) {
+        if (!Validadores.esCvvValido(datosPago.cvv)) {
             return Resultado.Error("CVV invalido")
+        }
+        when (datosPago) {
+            is DatosPago.TarjetaNueva -> {
+                if (!Validadores.esNumeroTarjetaValido(datosPago.numeroTarjeta)) {
+                    return Resultado.Error("Numero de tarjeta invalido")
+                }
+                if (!Validadores.esFechaVencimientoValida(datosPago.fechaVencimiento)) {
+                    return Resultado.Error("Fecha de vencimiento invalida")
+                }
+            }
+            is DatosPago.TarjetaGuardada -> {
+                val perteneceAlUsuario = repositorioMetodosPago.obtenerPorUsuario(idComprador)
+                    .any { it.id == datosPago.idMetodoPago }
+                if (!perteneceAlUsuario) {
+                    return Resultado.Error("Tarjeta guardada invalida")
+                }
+            }
         }
         if (!Validadores.esCampoNoVacio(direccionEnvio)) {
             return Resultado.Error("La direccion de envio es obligatoria")

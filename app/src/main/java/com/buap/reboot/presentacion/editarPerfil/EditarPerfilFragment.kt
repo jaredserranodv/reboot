@@ -9,6 +9,8 @@ import com.buap.reboot.R
 import com.buap.reboot.databinding.FragmentEditarPerfilBinding
 import com.buap.reboot.presentacion.comun.FabricaViewModel
 import com.buap.reboot.presentacion.comun.FragmentBase
+import com.buap.reboot.presentacion.comun.aplicarMascaraTelefono
+import com.buap.reboot.presentacion.comun.textoSoloDigitos
 
 class EditarPerfilFragment : FragmentBase<FragmentEditarPerfilBinding>(FragmentEditarPerfilBinding::inflate) {
 
@@ -19,10 +21,12 @@ class EditarPerfilFragment : FragmentBase<FragmentEditarPerfilBinding>(FragmentE
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        binding.campoTelefono.aplicarMascaraTelefono()
+
         binding.botonGuardar.setOnClickListener {
             viewModel.guardar(
                 nombreCompleto = binding.campoNombre.text?.toString().orEmpty(),
-                telefono = binding.campoTelefono.text?.toString().orEmpty()
+                telefono = binding.campoTelefono.textoSoloDigitos()
             )
         }
 

@@ -9,6 +9,8 @@ import com.buap.reboot.R
 import com.buap.reboot.databinding.FragmentAgregarDireccionBinding
 import com.buap.reboot.presentacion.comun.FabricaViewModel
 import com.buap.reboot.presentacion.comun.FragmentBase
+import com.buap.reboot.presentacion.comun.aplicarMascaraTelefono
+import com.buap.reboot.presentacion.comun.textoSoloDigitos
 
 private const val SIN_DIRECCION = -1L
 
@@ -31,6 +33,8 @@ class AgregarDireccionFragment :
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        binding.campoTelefono.aplicarMascaraTelefono()
+
         if (esEdicion) {
             binding.toolbar.setTitle(R.string.direcciones_editar_titulo)
             viewModel.cargarParaEditar(idDireccion)
@@ -44,7 +48,7 @@ class AgregarDireccionFragment :
                 colonia = binding.campoColonia.text?.toString().orEmpty(),
                 ciudad = binding.campoCiudad.text?.toString().orEmpty(),
                 codigoPostal = binding.campoCodigoPostal.text?.toString().orEmpty(),
-                telefonoContacto = binding.campoTelefono.text?.toString().orEmpty(),
+                telefonoContacto = binding.campoTelefono.textoSoloDigitos(),
                 esPredeterminada = binding.casillaPredeterminada.isChecked
             )
         }

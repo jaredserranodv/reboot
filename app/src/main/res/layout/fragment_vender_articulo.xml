@@ -13,6 +13,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
+        app:navigationIcon="@drawable/ic_arrow_back"
         app:title="@string/nav_vender" />
 
     <androidx.core.widget.NestedScrollView
@@ -45,37 +46,25 @@
             android:orientation="horizontal"
             app:layout_constraintTop_toBottomOf="@id/tituloFotos">
 
-            <ImageView
+            <com.buap.reboot.presentacion.comun.SelectorFotoView
                 android:id="@+id/foto1"
                 android:layout_width="0dp"
                 android:layout_height="90dp"
                 android:layout_marginEnd="8dp"
-                android:layout_weight="1"
-                android:background="@color/white"
-                android:contentDescription="@null"
-                android:scaleType="centerCrop"
-                android:src="@android:drawable/ic_menu_gallery" />
+                android:layout_weight="1" />
 
-            <ImageView
+            <com.buap.reboot.presentacion.comun.SelectorFotoView
                 android:id="@+id/foto2"
                 android:layout_width="0dp"
                 android:layout_height="90dp"
                 android:layout_marginEnd="8dp"
-                android:layout_weight="1"
-                android:background="@color/white"
-                android:contentDescription="@null"
-                android:scaleType="centerCrop"
-                android:src="@android:drawable/ic_menu_gallery" />
+                android:layout_weight="1" />
 
-            <ImageView
+            <com.buap.reboot.presentacion.comun.SelectorFotoView
                 android:id="@+id/foto3"
                 android:layout_width="0dp"
                 android:layout_height="90dp"
-                android:layout_weight="1"
-                android:background="@color/white"
-                android:contentDescription="@null"
-                android:scaleType="centerCrop"
-                android:src="@android:drawable/ic_menu_gallery" />
+                android:layout_weight="1" />
         </LinearLayout>
 
         <com.google.android.material.textfield.TextInputLayout

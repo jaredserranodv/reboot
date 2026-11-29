@@ -23,7 +23,15 @@
         <action
             android:id="@+id/accion_perfil_a_metodos_pago"
             app:destination="@id/metodosPagoFragment" />
+        <action
+            android:id="@+id/accion_perfil_a_vender"
+            app:destination="@id/venderArticuloFragment" />
     </fragment>
+
+    <fragment
+        android:id="@+id/venderArticuloFragment"
+        android:name="com.buap.reboot.presentacion.venderArticulo.VenderArticuloFragment"
+        android:label="@string/vender_titulo" />
 
     <fragment
         android:id="@+id/editarPerfilFragment"

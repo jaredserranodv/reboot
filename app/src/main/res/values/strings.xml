@@ -4,6 +4,7 @@
     <string name="nav_inicio">Inicio</string>
     <string name="nav_buscar">Buscar</string>
     <string name="nav_vender">Vender</string>
+    <string name="nav_carrito">Carrito</string>
     <string name="nav_buzon">Buzón</string>
     <string name="nav_perfil">Perfil</string>
 
@@ -84,7 +85,7 @@
     <string name="metodos_pago_agregar_titulo">Agregar tarjeta</string>
     <string name="metodos_pago_campo_nombre_tarjeta">Nombre en la tarjeta</string>
     <string name="metodos_pago_campo_vencimiento">Vencimiento (MM/AA)</string>
-    <string name="metodos_pago_footer_simulacion">Simulación: no se procesan pagos reales</string>
+    <string name="metodos_pago_footer_simulacion"></string>
     <string name="metodos_pago_error_vencimiento">Fecha de vencimiento invalida</string>
 
     <string name="registro_titulo">Crear cuenta</string>
@@ -112,6 +113,10 @@
     <string name="resultados_filtro_estado">Estado</string>
     <string name="resultados_vacio">No se encontraron artículos</string>
     <string name="resultados_aplicar_filtros">Aplicar filtros</string>
+    <string name="resultados_mostrar_resultados">Mostrar resultados</string>
+    <string name="resultados_filtros_precio_min">Precio mínimo</string>
+    <string name="resultados_filtros_precio_max">Precio máximo</string>
+    <string name="resultados_filtros_cerrar">Cerrar</string>
 
     <string name="detalle_titulo">Vista de artículo</string>
 
@@ -126,6 +131,8 @@
     <string name="pago_fecha_vencimiento">MM/AA</string>
     <string name="pago_cvv">CVV</string>
     <string name="pago_direccion_envio">Dirección de envío</string>
+    <string name="pago_guardar_tarjeta">Guardar esta tarjeta para futuras compras</string>
+    <string name="pago_agregar_nueva_tarjeta">Agregar nueva tarjeta</string>
     <string name="pago_boton_confirmar">Confirmar pago</string>
     <string name="pago_confirmado_titulo">¡Pago confirmado!</string>
 
@@ -136,6 +143,15 @@
     <string name="confirmacion_boton_ver_compras">Ver mis compras</string>
 
     <string name="vender_titulo">Vender artículo</string>
+    <string name="vender_foto_principal">Foto principal</string>
+
+    <string name="carrito_titulo">Carrito</string>
+    <string name="carrito_vacio">Tu carrito está vacío</string>
+    <string name="carrito_boton_quitar">Quitar</string>
+    <string name="carrito_boton_pagar">Pagar</string>
+    <string name="carrito_boton_agregar">Agregar al carrito</string>
+    <string name="carrito_articulo_agregado">Artículo agregado al carrito</string>
+    <string name="carrito_compra_confirmada">Compra confirmada</string>
     <string name="vender_fotos_titulo">Fotos (máximo 3)</string>
     <string name="vender_campo_titulo">Título</string>
     <string name="vender_categoria">Categoría</string>

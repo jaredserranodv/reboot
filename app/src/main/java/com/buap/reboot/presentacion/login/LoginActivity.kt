@@ -27,6 +27,14 @@ class LoginActivity : ActividadBase() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        val inyector = (application as AplicacionReboot).inyector
+        if (inyector.obtenerSesionActualCasoUso.ejecutar() != null) {
+            startActivity(Intent(this, MainActivity::class.java))
+            finish()
+            return
+        }
+
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
 

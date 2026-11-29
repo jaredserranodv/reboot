@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph_carrito"
+    app:startDestination="@id/carritoFragment">
+
+    <fragment
+        android:id="@+id/carritoFragment"
+        android:name="com.buap.reboot.presentacion.carrito.CarritoFragment"
+        android:label="@string/carrito_titulo">
+        <action
+            android:id="@+id/accion_carrito_a_pago"
+            app:destination="@id/pagoFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/pagoFragment"
+        android:name="com.buap.reboot.presentacion.pago.PagoFragment"
+        android:label="@string/pago_titulo">
+        <argument android:name="idArticulo" app:argType="long" />
+        <argument android:name="desdeCarrito" app:argType="boolean" android:defaultValue="false" />
+    </fragment>
+
+</navigation>

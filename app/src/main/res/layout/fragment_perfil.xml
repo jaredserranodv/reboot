@@ -132,10 +132,16 @@
             app:layout_constraintTop_toBottomOf="@id/contenedorContadores" />
 
         <TextView
+            android:id="@+id/accesoVender"
+            style="@style/AccesoPerfil"
+            android:text="@string/vender_titulo"
+            app:layout_constraintTop_toBottomOf="@id/accesoMisPublicaciones" />
+
+        <TextView
             android:id="@+id/accesoMisCompras"
             style="@style/AccesoPerfil"
             android:text="@string/perfil_mis_compras"
-            app:layout_constraintTop_toBottomOf="@id/accesoMisPublicaciones" />
+            app:layout_constraintTop_toBottomOf="@id/accesoVender" />
 
         <TextView
             android:id="@+id/accesoMetodosPago"

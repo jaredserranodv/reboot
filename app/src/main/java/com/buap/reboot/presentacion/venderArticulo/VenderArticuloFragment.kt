@@ -4,7 +4,6 @@ import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.ArrayAdapter
-import android.widget.ImageView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.viewModels
@@ -14,6 +13,7 @@ import com.buap.reboot.databinding.FragmentVenderArticuloBinding
 import com.buap.reboot.dominio.modelo.EstadoArticulo
 import com.buap.reboot.presentacion.comun.FabricaViewModel
 import com.buap.reboot.presentacion.comun.FragmentBase
+import com.buap.reboot.presentacion.comun.SelectorFotoView
 import com.buap.reboot.presentacion.comun.tomarPermisoPersistente
 
 // TODO: la tabla articulos solo soporta una ruta_imagen; se usa la primera foto seleccionada
@@ -31,17 +31,23 @@ class VenderArticuloFragment :
         if (uri != null) {
             requireContext().tomarPermisoPersistente(uri)
             fotosSeleccionadas[slotActivo] = uri
-            vistaDeFoto(slotActivo).setImageURI(uri)
+            vistaDeFoto(slotActivo).mostrarFoto(uri)
         }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        binding.foto1.esPrincipal = true
+
         listOf(binding.foto1, binding.foto2, binding.foto3).forEachIndexed { indice, vista ->
-            vista.setOnClickListener {
+            vista.alHacerClic = {
                 slotActivo = indice
                 seleccionarImagen.launch("image/*")
+            }
+            vista.alQuitar = {
+                fotosSeleccionadas[indice] = null
+                vista.limpiar()
             }
         }
 
@@ -82,7 +88,7 @@ class VenderArticuloFragment :
         }
     }
 
-    private fun vistaDeFoto(indice: Int): ImageView = when (indice) {
+    private fun vistaDeFoto(indice: Int): SelectorFotoView = when (indice) {
         0 -> binding.foto1
         1 -> binding.foto2
         else -> binding.foto3

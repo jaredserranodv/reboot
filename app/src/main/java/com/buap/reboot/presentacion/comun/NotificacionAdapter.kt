@@ -5,6 +5,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.buap.reboot.R
 import com.buap.reboot.databinding.ItemNotificacionBinding
 import com.buap.reboot.dominio.modelo.Notificacion
 import com.buap.reboot.dominio.modelo.TipoNotificacion
@@ -26,19 +27,23 @@ class NotificacionAdapter(
         RecyclerView.ViewHolder(binding.root) {
 
         fun enlazar(notificacion: Notificacion) {
-            binding.tituloNotificacion.text = notificacion.titulo
-            binding.mensajeNotificacion.text = notificacion.mensaje
-            binding.fechaNotificacion.text = notificacion.fecha
-            binding.iconoTipoNotificacion.setImageResource(iconoPara(notificacion.tipo))
-            binding.root.alpha = if (notificacion.leida) ALPHA_LEIDA else ALPHA_NO_LEIDA
-            binding.root.setOnClickListener { alHacerClic(notificacion) }
+            binding.tarjeta.titulo = notificacion.titulo
+            binding.tarjeta.subtitulo = notificacion.mensaje
+            binding.tarjeta.setTextoTrailing(notificacion.fecha)
+            val (icono, color) = iconoYColorPara(notificacion.tipo)
+            binding.tarjeta.setImagenIconoConFondo(icono, color)
+            binding.tarjeta.alpha = if (notificacion.leida) ALPHA_LEIDA else ALPHA_NO_LEIDA
+            binding.tarjeta.setOnClickListener { alHacerClic(notificacion) }
         }
 
-        private fun iconoPara(tipo: TipoNotificacion): Int = when (tipo) {
-            TipoNotificacion.MENSAJE -> android.R.drawable.ic_dialog_email
-            TipoNotificacion.OFERTA -> android.R.drawable.star_big_on
-            TipoNotificacion.PAGO_CONFIRMADO -> android.R.drawable.checkbox_on_background
-            TipoNotificacion.RECORDATORIO -> android.R.drawable.ic_popup_reminder
+        private fun iconoYColorPara(tipo: TipoNotificacion): Pair<Int, Int> {
+            val contexto = binding.root.context
+            return when (tipo) {
+                TipoNotificacion.MENSAJE -> R.drawable.ic_email to contexto.getColor(R.color.reboot_enlace)
+                TipoNotificacion.OFERTA -> R.drawable.ic_label to contexto.getColor(R.color.reboot_acento)
+                TipoNotificacion.PAGO_CONFIRMADO -> R.drawable.ic_check to contexto.getColor(R.color.reboot_exito)
+                TipoNotificacion.RECORDATORIO -> R.drawable.ic_calendar to contexto.getColor(R.color.reboot_recordatorio)
+            }
         }
     }
 

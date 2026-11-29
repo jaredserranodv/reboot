@@ -32,11 +32,11 @@ class InicioFragment : FragmentBase<FragmentInicioBinding>(FragmentInicioBinding
         binding.listaArticulos.layoutManager = GridLayoutManager(requireContext(), COLUMNAS_GRID)
         binding.listaArticulos.adapter = adapter
 
-        binding.campoBusqueda.setOnClickListener {
-            findNavController().navigate(R.id.accion_inicio_a_buscar)
-        }
-        binding.contenedorBusqueda.setEndIconOnClickListener {
-            findNavController().navigate(R.id.accion_inicio_a_buscar)
+        binding.campoBusqueda.setOnClickListener { irABuscar() }
+        binding.contenedorBusqueda.setEndIconOnClickListener { irABuscar() }
+
+        binding.botonPublicar.setOnClickListener {
+            findNavController().navigate(R.id.accion_inicio_a_vender)
         }
 
         resources.getStringArray(R.array.categorias_populares).forEach { categoria ->
@@ -64,15 +64,21 @@ class InicioFragment : FragmentBase<FragmentInicioBinding>(FragmentInicioBinding
         )
     }
 
+    private fun irABuscar() {
+        (activity as? com.buap.reboot.MainActivity)?.seleccionarPestana(R.id.buscarFragment)
+    }
+
     private fun crearChipCategoria(categoria: String): Chip =
         Chip(requireContext()).apply {
             text = categoria
             isClickable = true
             setOnClickListener {
-                findNavController().navigate(
-                    R.id.accion_inicio_a_resultados,
-                    Bundle().apply { putString("categoria", categoria) }
-                )
+                (activity as? com.buap.reboot.MainActivity)?.seleccionarPestana(R.id.buscarFragment) { controller ->
+                    controller.navigate(
+                        R.id.resultadosBusquedaFragment,
+                        Bundle().apply { putString("categoria", categoria) }
+                    )
+                }
             }
         }
 }

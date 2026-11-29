@@ -4,6 +4,8 @@ enum class TipoTarjeta(val etiqueta: String) {
     VISA("visa"),
     MASTERCARD("mastercard");
 
+    val nombreMostrable: String get() = if (this == VISA) "Visa" else "Mastercard"
+
     companion object {
         fun desdeEtiqueta(etiqueta: String): TipoTarjeta =
             entries.firstOrNull { it.etiqueta == etiqueta } ?: VISA

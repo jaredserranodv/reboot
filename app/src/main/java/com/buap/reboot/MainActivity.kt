@@ -2,6 +2,7 @@ package com.buap.reboot
 
 import android.os.Bundle
 import androidx.activity.OnBackPressedCallback
+import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import com.buap.reboot.databinding.ActivityMainBinding
 import com.buap.reboot.presentacion.comun.ActividadBase
@@ -11,11 +12,13 @@ class MainActivity : ActividadBase() {
     private lateinit var binding: ActivityMainBinding
     private var idTabActivo: Int = R.id.inicioFragment
 
+    private val inyector: Inyector get() = (application as AplicacionReboot).inyector
+
     private val navHostsPorPestana by lazy {
         mapOf(
             R.id.inicioFragment to binding.navHostInicio.id,
             R.id.buscarFragment to binding.navHostBuscar.id,
-            R.id.venderArticuloFragment to binding.navHostVender.id,
+            R.id.carritoFragment to binding.navHostCarrito.id,
             R.id.buzonFragment to binding.navHostBuzon.id,
             R.id.perfilFragment to binding.navHostPerfil.id
         )
@@ -65,6 +68,19 @@ class MainActivity : ActividadBase() {
         })
     }
 
+    override fun onResume() {
+        super.onResume()
+        actualizarBadgeCarrito()
+    }
+
+    fun actualizarBadgeCarrito() {
+        val idUsuario = inyector.obtenerSesionActualCasoUso.ejecutar()?.id ?: return
+        val cantidad = inyector.obtenerCarritoCasoUso.ejecutar(idUsuario).size
+        val badge = binding.navegacionInferior.getOrCreateBadge(R.id.carritoFragment)
+        badge.isVisible = cantidad > 0
+        badge.number = cantidad
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putInt(ESTADO_TAB_ACTIVO, idTabActivo)
@@ -80,10 +96,15 @@ class MainActivity : ActividadBase() {
      * solo actualiza el marcado visual (via `MenuBuilder.onItemsChanged`) sin volver a invocar
      * el listener de seleccion.
      */
-    fun seleccionarPestana(idPestana: Int) {
+    fun seleccionarPestana(idPestana: Int, alListo: ((NavController) -> Unit)? = null) {
         if (!navHostsPorPestana.containsKey(idPestana)) return
         binding.navegacionInferior.menu.findItem(idPestana)?.isChecked = true
         cambiarPestana(idPestana)
+        if (alListo != null) {
+            val hostId = navHostsPorPestana[idPestana] ?: return
+            val navHost = supportFragmentManager.findFragmentById(hostId) as? NavHostFragment
+            navHost?.navController?.let(alListo)
+        }
     }
 
     private fun cambiarPestana(idPestana: Int) {

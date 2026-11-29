@@ -16,135 +16,32 @@
         app:navigationIcon="@drawable/ic_arrow_back"
         app:title="@string/resultados_titulo" />
 
-    <HorizontalScrollView
-        android:id="@+id/contenedorFiltros"
-        android:layout_width="match_parent"
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/botonFiltros"
+        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:paddingVertical="8dp"
-        android:scrollbars="none"
-        app:layout_constraintTop_toBottomOf="@id/toolbar">
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="8dp"
+        android:text="@string/resultados_filtros"
+        app:icon="@drawable/ic_filter"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar" />
 
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingHorizontal="12dp">
-
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.Reboot.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
-                android:minWidth="160dp"
-                android:hint="@string/resultados_filtro_categoria"
-                app:endIconTint="@color/stroke_campo">
-
-                <AutoCompleteTextView
-                    android:id="@+id/campoCategoria"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:minWidth="140dp"
-                    android:ellipsize="end"
-                    android:inputType="none"
-                    android:paddingTop="16dp"
-                    android:paddingBottom="16dp"
-                    android:singleLine="true" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.Reboot.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
-                android:minWidth="140dp"
-                android:hint="@string/resultados_filtro_estado"
-                app:endIconTint="@color/stroke_campo">
-
-                <AutoCompleteTextView
-                    android:id="@+id/campoEstado"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:minWidth="120dp"
-                    android:ellipsize="end"
-                    android:inputType="none"
-                    android:paddingTop="16dp"
-                    android:paddingBottom="16dp"
-                    android:singleLine="true" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.Reboot.TextInputLayout.OutlinedBox"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
-                android:minWidth="150dp"
-                android:hint="@string/resultados_filtro_ubicacion"
-                app:startIconDrawable="@drawable/ic_location">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/campoCiudad"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:minWidth="130dp"
-                    android:ellipsize="end"
-                    android:inputType="text"
-                    android:paddingTop="16dp"
-                    android:paddingBottom="16dp"
-                    android:singleLine="true" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.Reboot.TextInputLayout.OutlinedBox"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
-                android:minWidth="110dp"
-                android:hint="@string/resultados_filtro_precio"
-                app:startIconDrawable="@drawable/ic_price">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/campoPrecioMinimo"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:minWidth="90dp"
-                    android:ellipsize="end"
-                    android:inputType="numberDecimal"
-                    android:paddingTop="16dp"
-                    android:paddingBottom="16dp"
-                    android:singleLine="true" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.Reboot.TextInputLayout.OutlinedBox"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
-                android:minWidth="110dp"
-                android:hint="@string/resultados_filtro_precio"
-                app:startIconDrawable="@drawable/ic_price">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/campoPrecioMaximo"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:minWidth="90dp"
-                    android:ellipsize="end"
-                    android:inputType="numberDecimal"
-                    android:paddingTop="16dp"
-                    android:paddingBottom="16dp"
-                    android:singleLine="true" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/botonAplicarFiltros"
-                style="@style/Widget.Reboot.Boton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/resultados_aplicar_filtros" />
-
-        </LinearLayout>
-    </HorizontalScrollView>
+    <TextView
+        android:id="@+id/badgeFiltros"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/fondo_badge_circular"
+        android:backgroundTint="@color/reboot_acento"
+        android:gravity="center"
+        android:minWidth="20dp"
+        android:minHeight="20dp"
+        android:textColor="@color/white"
+        android:textSize="11sp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="@id/botonFiltros"
+        app:layout_constraintTop_toTopOf="@id/botonFiltros" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/listaArticulos"
@@ -153,7 +50,7 @@
         android:clipToPadding="false"
         android:padding="8dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/contenedorFiltros" />
+        app:layout_constraintTop_toBottomOf="@id/botonFiltros" />
 
     <TextView
         android:id="@+id/textoVacio"
@@ -165,7 +62,7 @@
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/contenedorFiltros" />
+        app:layout_constraintTop_toBottomOf="@id/botonFiltros" />
 
     <ProgressBar
         android:id="@+id/indicadorCarga"
@@ -175,6 +72,6 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/contenedorFiltros" />
+        app:layout_constraintTop_toBottomOf="@id/botonFiltros" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -119,16 +119,34 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/nombreVendedor" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/botonComprarAhora"
-            style="@style/Widget.Reboot.Boton"
+        <LinearLayout
+            android:id="@+id/contenedorBotonesAccion"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_margin="16dp"
-            android:text="@string/detalle_boton_comprar"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/ratingVendedor" />
+            app:layout_constraintTop_toBottomOf="@id/ratingVendedor">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/botonAgregarAlCarrito"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:text="@string/carrito_boton_agregar" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/botonComprarAhora"
+                style="@style/Widget.Reboot.Boton"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:text="@string/detalle_boton_comprar" />
+        </LinearLayout>
 
         <ProgressBar
             android:id="@+id/indicadorCarga"

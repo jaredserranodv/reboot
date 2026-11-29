@@ -2,6 +2,7 @@ package com.buap.reboot.presentacion.detalleArticulo
 
 import android.os.Bundle
 import android.view.View
+import android.widget.Toast
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.buap.reboot.R
@@ -27,6 +28,17 @@ class DetalleArticuloFragment :
                 R.id.accion_detalle_a_pago,
                 Bundle().apply { putLong("idArticulo", idArticulo) }
             )
+        }
+
+        binding.botonAgregarAlCarrito.setOnClickListener {
+            val idUsuario = inyector.obtenerSesionActualCasoUso.ejecutar()?.id
+            if (idUsuario == null) {
+                Toast.makeText(requireContext(), "No hay sesion activa", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            inyector.agregarAlCarritoCasoUso.ejecutar(idUsuario, idArticulo)
+            Toast.makeText(requireContext(), R.string.carrito_articulo_agregado, Toast.LENGTH_SHORT).show()
+            (activity as? com.buap.reboot.MainActivity)?.actualizarBadgeCarrito()
         }
 
         viewModel.estado.observe(viewLifecycleOwner) { estado ->

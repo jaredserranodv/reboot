@@ -1,11 +1,22 @@
 package com.buap.reboot.data.repositorio
 
 import android.content.Context
+import androidx.security.crypto.EncryptedSharedPreferences
+import androidx.security.crypto.MasterKeys
 import com.buap.reboot.dominio.repositorio.RepositorioSesion
 
 class RepositorioSesionImpl(contexto: Context) : RepositorioSesion {
 
-    private val preferencias = contexto.getSharedPreferences(PREFS_SESION, Context.MODE_PRIVATE)
+    private val preferencias = run {
+        val masterKeyAlias = MasterKeys.getOrCreate(MasterKeys.AES256_GCM_SPEC)
+        EncryptedSharedPreferences.create(
+            PREFS_SESION,
+            masterKeyAlias,
+            contexto,
+            EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
+            EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
+        )
+    }
 
     override fun iniciarSesion(idUsuario: Long) {
         preferencias.edit().putLong(CLAVE_ID_USUARIO, idUsuario).apply()

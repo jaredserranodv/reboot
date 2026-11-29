@@ -29,6 +29,9 @@ class PublicarArticuloCasoUso(
         if (precio <= 0) {
             return Resultado.Error("El precio debe ser mayor a cero")
         }
+        if (rutaImagen.isNullOrBlank()) {
+            return Resultado.Error("Agrega al menos una foto del articulo")
+        }
 
         val articulo = Articulo(
             id = 0,

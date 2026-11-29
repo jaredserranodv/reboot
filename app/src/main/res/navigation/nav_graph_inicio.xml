@@ -9,35 +9,17 @@
         android:name="com.buap.reboot.presentacion.inicio.InicioFragment"
         android:label="@string/inicio_titulo">
         <action
-            android:id="@+id/accion_inicio_a_buscar"
-            app:destination="@id/buscarFragment" />
-        <action
-            android:id="@+id/accion_inicio_a_resultados"
-            app:destination="@id/resultadosBusquedaFragment" />
-        <action
             android:id="@+id/accion_inicio_a_detalle"
             app:destination="@id/detalleArticuloFragment" />
+        <action
+            android:id="@+id/accion_inicio_a_vender"
+            app:destination="@id/venderArticuloFragment" />
     </fragment>
 
     <fragment
-        android:id="@+id/buscarFragment"
-        android:name="com.buap.reboot.presentacion.busqueda.BuscarFragment"
-        android:label="@string/nav_buscar">
-        <action
-            android:id="@+id/accion_buscar_a_resultados"
-            app:destination="@id/resultadosBusquedaFragment" />
-    </fragment>
-
-    <fragment
-        android:id="@+id/resultadosBusquedaFragment"
-        android:name="com.buap.reboot.presentacion.resultadosBusqueda.ResultadosBusquedaFragment"
-        android:label="@string/resultados_titulo">
-        <argument android:name="texto" app:argType="string" android:defaultValue="" />
-        <argument android:name="categoria" app:argType="string" android:defaultValue="" />
-        <action
-            android:id="@+id/accion_resultados_a_detalle"
-            app:destination="@id/detalleArticuloFragment" />
-    </fragment>
+        android:id="@+id/venderArticuloFragment"
+        android:name="com.buap.reboot.presentacion.venderArticulo.VenderArticuloFragment"
+        android:label="@string/vender_titulo" />
 
     <fragment
         android:id="@+id/detalleArticuloFragment"
@@ -54,6 +36,7 @@
         android:name="com.buap.reboot.presentacion.pago.PagoFragment"
         android:label="@string/pago_titulo">
         <argument android:name="idArticulo" app:argType="long" />
+        <argument android:name="desdeCarrito" app:argType="boolean" android:defaultValue="false" />
         <action
             android:id="@+id/accion_pago_a_confirmacion"
             app:destination="@id/confirmacionCompraFragment"

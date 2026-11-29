@@ -8,7 +8,6 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.buap.reboot.databinding.ItemMetodoPagoBinding
 import com.buap.reboot.dominio.modelo.MetodoPago
-import com.buap.reboot.dominio.modelo.TipoTarjeta
 
 class MetodoPagoAdapter(
     private val alHacerClicEliminar: (MetodoPago) -> Unit
@@ -27,8 +26,7 @@ class MetodoPagoAdapter(
         RecyclerView.ViewHolder(binding.root) {
 
         fun enlazar(metodoPago: MetodoPago) {
-            val nombreTarjeta = if (metodoPago.tipoTarjeta == TipoTarjeta.VISA) "Visa" else "Mastercard"
-            binding.descripcionTarjeta.text = "$nombreTarjeta •••• ${metodoPago.ultimosCuatroDigitos}"
+            binding.descripcionTarjeta.text = "${metodoPago.tipoTarjeta.nombreMostrable} •••• ${metodoPago.ultimosCuatroDigitos}"
             binding.vencimientoTarjeta.text =
                 "Vence %02d/%d".format(metodoPago.mesVencimiento, metodoPago.anioVencimiento)
             binding.badgePredeterminado.visibility = if (metodoPago.esPredeterminado) View.VISIBLE else View.GONE

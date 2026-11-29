@@ -18,4 +18,8 @@
     <!-- Colores para TextInputLayout y dropdowns -->
     <color name="reboot_borde_campo">#D5D9D9</color>
     <color name="reboot_error">#D13212</color>
+
+    <!-- Fondos de icono por tipo de notificacion -->
+    <color name="reboot_exito">#2E7D32</color>
+    <color name="reboot_recordatorio">#5C6672</color>
 </resources>

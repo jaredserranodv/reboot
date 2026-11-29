@@ -3,6 +3,7 @@ package com.buap.reboot
 import android.content.Context
 import com.buap.reboot.data.bd.RebootDatabase
 import com.buap.reboot.data.repositorio.RepositorioArticulosImpl
+import com.buap.reboot.data.repositorio.RepositorioCarritoImpl
 import com.buap.reboot.data.repositorio.RepositorioDireccionesImpl
 import com.buap.reboot.data.repositorio.RepositorioMetodosPagoImpl
 import com.buap.reboot.data.repositorio.RepositorioNotificacionesImpl
@@ -11,6 +12,7 @@ import com.buap.reboot.data.repositorio.RepositorioSesionImpl
 import com.buap.reboot.data.repositorio.RepositorioTransaccionesImpl
 import com.buap.reboot.data.repositorio.RepositorioUsuariosImpl
 import com.buap.reboot.dominio.casosUso.ActualizarPerfilCasoUso
+import com.buap.reboot.dominio.casosUso.AgregarAlCarritoCasoUso
 import com.buap.reboot.dominio.casosUso.AgregarMetodoPagoCasoUso
 import com.buap.reboot.dominio.casosUso.BuscarArticulosCasoUso
 import com.buap.reboot.dominio.casosUso.CambiarDisponibilidadArticuloCasoUso
@@ -40,9 +42,12 @@ import com.buap.reboot.dominio.casosUso.ObtenerPerfilCasoUso
 import com.buap.reboot.dominio.casosUso.ObtenerSesionActualCasoUso
 import com.buap.reboot.dominio.casosUso.ObtenerTransaccionPorArticuloCasoUso
 import com.buap.reboot.dominio.casosUso.PublicarArticuloCasoUso
+import com.buap.reboot.dominio.casosUso.QuitarDelCarritoCasoUso
 import com.buap.reboot.dominio.casosUso.RealizarCompraCasoUso
 import com.buap.reboot.dominio.casosUso.RecuperarContrasenaCasoUso
 import com.buap.reboot.dominio.casosUso.RegistrarUsuarioCasoUso
+import com.buap.reboot.dominio.casosUso.ObtenerCarritoCasoUso
+import com.buap.reboot.dominio.casosUso.VaciarCarritoCasoUso
 
 /** Contenedor manual de dependencias (sin Hilt/Dagger): raiz de composicion de la app. */
 class Inyector(contexto: Context) {
@@ -57,6 +62,7 @@ class Inyector(contexto: Context) {
     private val repositorioDirecciones = RepositorioDireccionesImpl(bd.direccionEnvioDao())
     private val repositorioMetodosPago = RepositorioMetodosPagoImpl(bd.metodoPagoDao())
     private val repositorioSesion = RepositorioSesionImpl(contexto)
+    private val repositorioCarrito = RepositorioCarritoImpl(bd.carritoDao())
 
     val iniciarSesionCasoUso = IniciarSesionCasoUso(repositorioUsuarios, repositorioSesion)
     val registrarUsuarioCasoUso = RegistrarUsuarioCasoUso(repositorioUsuarios)
@@ -76,8 +82,12 @@ class Inyector(contexto: Context) {
     val obtenerArticulosPublicadosCasoUso = ObtenerArticulosPublicadosCasoUso(repositorioArticulos)
 
     val realizarCompraCasoUso = RealizarCompraCasoUso(
-        repositorioArticulos, repositorioTransacciones, repositorioNotificaciones
+        repositorioArticulos, repositorioTransacciones, repositorioNotificaciones, repositorioMetodosPago
     )
+    val obtenerCarritoCasoUso = ObtenerCarritoCasoUso(repositorioCarrito)
+    val agregarAlCarritoCasoUso = AgregarAlCarritoCasoUso(repositorioCarrito)
+    val quitarDelCarritoCasoUso = QuitarDelCarritoCasoUso(repositorioCarrito)
+    val vaciarCarritoCasoUso = VaciarCarritoCasoUso(repositorioCarrito)
     val obtenerMisComprasCasoUso =
         ObtenerMisComprasCasoUso(repositorioTransacciones, repositorioArticulos, repositorioResenas)
     val obtenerTransaccionPorArticuloCasoUso = ObtenerTransaccionPorArticuloCasoUso(repositorioTransacciones)

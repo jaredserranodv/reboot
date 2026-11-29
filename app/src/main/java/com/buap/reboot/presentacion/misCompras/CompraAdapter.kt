@@ -1,11 +1,11 @@
 package com.buap.reboot.presentacion.misCompras
 
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.buap.reboot.R
 import com.buap.reboot.databinding.ItemCompraBinding
 import com.buap.reboot.dominio.modelo.CompraConDetalle
 import java.time.LocalDate
@@ -28,11 +28,16 @@ class CompraAdapter(
         RecyclerView.ViewHolder(binding.root) {
 
         fun enlazar(compra: CompraConDetalle) {
-            binding.tituloArticulo.text = compra.articulo.titulo
-            binding.precioArticulo.text = "$${compra.articulo.precio.toInt()}"
-            binding.fechaRelativa.text = textoFechaRelativa(compra.transaccion.fecha)
-            binding.botonResenar.visibility = if (compra.tieneResena) View.GONE else View.VISIBLE
-            binding.botonResenar.setOnClickListener { alHacerClicResenar(compra) }
+            binding.tarjeta.cargarImagenArticulo(compra.articulo.rutaImagen)
+            binding.tarjeta.titulo = compra.articulo.titulo
+            binding.tarjeta.subtitulo = "$${compra.articulo.precio.toInt()}"
+            binding.tarjeta.setTextoTrailing(textoFechaRelativa(compra.transaccion.fecha))
+            binding.tarjeta.limpiarAcciones()
+            if (!compra.tieneResena) {
+                binding.tarjeta.agregarAccion(binding.root.context.getString(R.string.compras_boton_resenar)) {
+                    alHacerClicResenar(compra)
+                }
+            }
         }
 
         private fun textoFechaRelativa(fecha: String): String {

@@ -83,7 +83,8 @@
                     android:layout_height="wrap_content"
                     android:paddingTop="16dp"
                     android:paddingBottom="16dp"
-                    android:inputType="phone" />
+                    android:inputType="phone"
+                    android:maxLength="12" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout

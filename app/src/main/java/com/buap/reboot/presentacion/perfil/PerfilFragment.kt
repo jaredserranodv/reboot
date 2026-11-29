@@ -33,6 +33,9 @@ class PerfilFragment : FragmentBase<FragmentPerfilBinding>(FragmentPerfilBinding
         binding.accesoMisPublicaciones.setOnClickListener {
             findNavController().navigate(R.id.accion_perfil_a_publicaciones)
         }
+        binding.accesoVender.setOnClickListener {
+            findNavController().navigate(R.id.accion_perfil_a_vender)
+        }
         binding.accesoMisCompras.setOnClickListener {
             findNavController().navigate(R.id.accion_perfil_a_compras)
         }

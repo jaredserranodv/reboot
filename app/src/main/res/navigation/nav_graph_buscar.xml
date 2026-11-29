@@ -39,6 +39,7 @@
         android:name="com.buap.reboot.presentacion.pago.PagoFragment"
         android:label="@string/pago_titulo">
         <argument android:name="idArticulo" app:argType="long" />
+        <argument android:name="desdeCarrito" app:argType="boolean" android:defaultValue="false" />
         <action
             android:id="@+id/accion_pago_a_confirmacion"
             app:destination="@id/confirmacionCompraFragment"

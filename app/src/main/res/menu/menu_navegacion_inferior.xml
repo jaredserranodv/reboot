@@ -9,9 +9,9 @@
         android:icon="@drawable/ic_nav_buscar"
         android:title="@string/nav_buscar" />
     <item
-        android:id="@+id/venderArticuloFragment"
-        android:icon="@drawable/ic_nav_vender"
-        android:title="@string/nav_vender" />
+        android:id="@+id/carritoFragment"
+        android:icon="@drawable/ic_nav_carrito"
+        android:title="@string/nav_carrito" />
     <item
         android:id="@+id/buzonFragment"
         android:icon="@drawable/ic_nav_buzon"
