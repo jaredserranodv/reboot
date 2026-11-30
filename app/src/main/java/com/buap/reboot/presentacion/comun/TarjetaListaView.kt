@@ -47,7 +47,7 @@ class TarjetaListaView(context: Context, attrs: AttributeSet?) : MaterialCardVie
 
     /** Icono pequeno (circulo ~36dp dentro del slot de 64dp) con fondo de color solido y el propio icono en blanco. */
     fun setImagenIconoConFondo(@DrawableRes icono: Int, @ColorInt colorFondo: Int) {
-        val inset = (14 * resources.displayMetrics.density).toInt()
+        val inset = (25 * resources.displayMetrics.density).toInt()
         binding.imagen.scaleType = ImageView.ScaleType.CENTER_INSIDE
         binding.imagen.setPadding(inset, inset, inset, inset)
         binding.imagen.background = ContextCompat.getDrawable(context, R.drawable.fondo_badge_circular)?.apply {

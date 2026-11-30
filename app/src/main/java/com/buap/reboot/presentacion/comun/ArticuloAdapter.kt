@@ -7,6 +7,7 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.buap.reboot.databinding.ItemArticuloBinding
 import com.buap.reboot.dominio.modelo.Articulo
+import com.buap.reboot.dominio.modelo.fotoPrincipal
 
 class ArticuloAdapter(
     private val alHacerClic: (Articulo) -> Unit
@@ -28,7 +29,7 @@ class ArticuloAdapter(
             binding.tituloArticulo.text = articulo.titulo
             binding.precioArticulo.text = "$${articulo.precio.toInt()}"
             binding.imagenArticulo.setImageDrawable(null)
-            binding.imagenArticulo.cargarFotoArticulo(articulo.rutaImagen)
+            binding.imagenArticulo.cargarFotoArticulo(articulo.fotoPrincipal)
             binding.root.setOnClickListener { alHacerClic(articulo) }
         }
     }

@@ -3,6 +3,7 @@ package com.buap.reboot
 import android.content.Context
 import com.buap.reboot.data.bd.RebootDatabase
 import com.buap.reboot.data.repositorio.RepositorioArticulosImpl
+import com.buap.reboot.data.repositorio.RepositorioBusquedasRecientesImpl
 import com.buap.reboot.data.repositorio.RepositorioCarritoImpl
 import com.buap.reboot.data.repositorio.RepositorioDireccionesImpl
 import com.buap.reboot.data.repositorio.RepositorioMetodosPagoImpl
@@ -13,6 +14,8 @@ import com.buap.reboot.data.repositorio.RepositorioTransaccionesImpl
 import com.buap.reboot.data.repositorio.RepositorioUsuariosImpl
 import com.buap.reboot.dominio.casosUso.ActualizarPerfilCasoUso
 import com.buap.reboot.dominio.casosUso.AgregarAlCarritoCasoUso
+import com.buap.reboot.dominio.casosUso.AvanzarEstadoPedidoCasoUso
+import com.buap.reboot.dominio.casosUso.ObtenerEstadoPedidoCasoUso
 import com.buap.reboot.dominio.casosUso.AgregarMetodoPagoCasoUso
 import com.buap.reboot.dominio.casosUso.BuscarArticulosCasoUso
 import com.buap.reboot.dominio.casosUso.CambiarDisponibilidadArticuloCasoUso
@@ -33,6 +36,8 @@ import com.buap.reboot.dominio.casosUso.ObtenerDetalleArticuloCasoUso
 import com.buap.reboot.dominio.casosUso.ObtenerDireccionPorIdCasoUso
 import com.buap.reboot.dominio.casosUso.ObtenerDireccionPredeterminadaCasoUso
 import com.buap.reboot.dominio.casosUso.ObtenerArticulosPublicadosCasoUso
+import com.buap.reboot.dominio.casosUso.ObtenerBusquedasRecientesCasoUso
+import com.buap.reboot.dominio.casosUso.RegistrarBusquedaRecienteCasoUso
 import com.buap.reboot.dominio.casosUso.ObtenerDireccionesCasoUso
 import com.buap.reboot.dominio.casosUso.ObtenerMetodosPagoCasoUso
 import com.buap.reboot.dominio.casosUso.ObtenerMisComprasCasoUso
@@ -63,6 +68,7 @@ class Inyector(contexto: Context) {
     private val repositorioMetodosPago = RepositorioMetodosPagoImpl(bd.metodoPagoDao())
     private val repositorioSesion = RepositorioSesionImpl(contexto)
     private val repositorioCarrito = RepositorioCarritoImpl(bd.carritoDao())
+    private val repositorioBusquedasRecientes = RepositorioBusquedasRecientesImpl(contexto)
 
     val iniciarSesionCasoUso = IniciarSesionCasoUso(repositorioUsuarios, repositorioSesion)
     val registrarUsuarioCasoUso = RegistrarUsuarioCasoUso(repositorioUsuarios)
@@ -71,6 +77,8 @@ class Inyector(contexto: Context) {
     val recuperarContrasenaCasoUso = RecuperarContrasenaCasoUso(repositorioUsuarios)
 
     val buscarArticulosCasoUso = BuscarArticulosCasoUso(repositorioArticulos)
+    val obtenerBusquedasRecientesCasoUso = ObtenerBusquedasRecientesCasoUso(repositorioBusquedasRecientes)
+    val registrarBusquedaRecienteCasoUso = RegistrarBusquedaRecienteCasoUso(repositorioBusquedasRecientes)
     val obtenerDetalleArticuloCasoUso =
         ObtenerDetalleArticuloCasoUso(repositorioArticulos, repositorioUsuarios, repositorioResenas)
     val publicarArticuloCasoUso = PublicarArticuloCasoUso(repositorioArticulos)
@@ -92,6 +100,8 @@ class Inyector(contexto: Context) {
         ObtenerMisComprasCasoUso(repositorioTransacciones, repositorioArticulos, repositorioResenas)
     val obtenerTransaccionPorArticuloCasoUso = ObtenerTransaccionPorArticuloCasoUso(repositorioTransacciones)
     val obtenerConfirmacionCompraCasoUso = ObtenerConfirmacionCompraCasoUso(repositorioTransacciones, repositorioArticulos)
+    val avanzarEstadoPedidoCasoUso = AvanzarEstadoPedidoCasoUso(repositorioTransacciones, repositorioArticulos, repositorioNotificaciones)
+    val obtenerEstadoPedidoCasoUso = ObtenerEstadoPedidoCasoUso(repositorioTransacciones, repositorioArticulos)
     val enviarResenaCasoUso = EnviarResenaCasoUso(repositorioResenas)
 
     val obtenerNotificacionesCasoUso = ObtenerNotificacionesCasoUso(repositorioNotificaciones)

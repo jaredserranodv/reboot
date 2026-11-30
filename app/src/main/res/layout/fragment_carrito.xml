@@ -5,22 +5,36 @@
     android:layout_height="match_parent"
     android:background="@color/reboot_fondo">
 
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar"
-        style="@style/Widget.Reboot.Toolbar"
-        android:layout_width="0dp"
+    <TextView
+        android:id="@+id/tituloCarrito"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:text="@string/carrito_header_titulo"
+        android:textAppearance="@style/TextAppearance.Reboot.Titulo"
+        android:textSize="20sp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:title="@string/carrito_titulo" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/listaCarrito"
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        app:layout_constraintBottom_toTopOf="@id/totalCarrito"
+        app:layout_constraintTop_toBottomOf="@id/tituloCarrito" />
+
+    <TextView
+        android:id="@+id/totalCarrito"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginBottom="4dp"
+        android:textAppearance="@style/TextAppearance.Reboot.Precio"
+        android:textSize="18sp"
         app:layout_constraintBottom_toTopOf="@id/botonPagar"
-        app:layout_constraintTop_toBottomOf="@id/toolbar" />
+        app:layout_constraintStart_toStartOf="parent" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/botonPagar"
@@ -42,7 +56,7 @@
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/toolbar" />
+        app:layout_constraintTop_toBottomOf="@id/tituloCarrito" />
 
     <ProgressBar
         android:id="@+id/indicadorCarga"
@@ -51,6 +65,6 @@
         android:layout_margin="24dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/toolbar" />
+        app:layout_constraintTop_toBottomOf="@id/tituloCarrito" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

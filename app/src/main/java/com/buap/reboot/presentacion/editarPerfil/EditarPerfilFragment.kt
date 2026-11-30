@@ -2,7 +2,9 @@ package com.buap.reboot.presentacion.editarPerfil
 
 import android.os.Bundle
 import android.view.View
+import android.widget.ImageView
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.buap.reboot.R
@@ -10,6 +12,7 @@ import com.buap.reboot.databinding.FragmentEditarPerfilBinding
 import com.buap.reboot.presentacion.comun.FabricaViewModel
 import com.buap.reboot.presentacion.comun.FragmentBase
 import com.buap.reboot.presentacion.comun.aplicarMascaraTelefono
+import com.buap.reboot.presentacion.comun.tomarPermisoPersistente
 import com.buap.reboot.presentacion.comun.textoSoloDigitos
 
 class EditarPerfilFragment : FragmentBase<FragmentEditarPerfilBinding>(FragmentEditarPerfilBinding::inflate) {
@@ -18,10 +21,24 @@ class EditarPerfilFragment : FragmentBase<FragmentEditarPerfilBinding>(FragmentE
         FabricaViewModel { EditarPerfilViewModel(inyector.obtenerSesionActualCasoUso, inyector.actualizarPerfilCasoUso) }
     }
 
+    private val seleccionarFoto = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        if (uri != null) {
+            requireContext().tomarPermisoPersistente(uri)
+            binding.iconoFotoPerfil.apply {
+                scaleType = ImageView.ScaleType.CENTER_CROP
+                imageTintList = null
+                setPadding(0, 0, 0, 0)
+                setImageURI(uri)
+            }
+        }
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
         binding.campoTelefono.aplicarMascaraTelefono()
+        binding.iconoFotoPerfil.setOnClickListener { seleccionarFoto.launch("image/*") }
+        binding.iconoCamara.setOnClickListener { seleccionarFoto.launch("image/*") }
 
         binding.botonGuardar.setOnClickListener {
             viewModel.guardar(

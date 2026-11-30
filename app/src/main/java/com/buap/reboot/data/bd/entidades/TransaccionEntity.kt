@@ -30,5 +30,6 @@ data class TransaccionEntity(
     @ColumnInfo(name = "total_pagado") val totalPagado: Double,
     val estado: String,
     val fecha: String,
-    @ColumnInfo(name = "direccion_envio") val direccionEnvio: String
+    @ColumnInfo(name = "direccion_envio") val direccionEnvio: String,
+    @ColumnInfo(name = "fecha_entrega_estimada", defaultValue = "''") val fechaEntregaEstimada: String = ""
 )

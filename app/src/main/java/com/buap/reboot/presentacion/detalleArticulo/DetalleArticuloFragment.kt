@@ -9,7 +9,7 @@ import com.buap.reboot.R
 import com.buap.reboot.databinding.FragmentDetalleArticuloBinding
 import com.buap.reboot.presentacion.comun.FabricaViewModel
 import com.buap.reboot.presentacion.comun.FragmentBase
-import com.buap.reboot.presentacion.comun.cargarFotoArticulo
+import com.google.android.material.tabs.TabLayoutMediator
 
 class DetalleArticuloFragment :
     FragmentBase<FragmentDetalleArticuloBinding>(FragmentDetalleArticuloBinding::inflate) {
@@ -19,9 +19,17 @@ class DetalleArticuloFragment :
     }
 
     private val idArticulo: Long get() = arguments?.getLong("idArticulo") ?: 0L
+    private var mediadorIndicador: TabLayoutMediator? = null
+    private var rutasImagenesActuales: List<String> = emptyList()
+
+    private val adapterCarrusel = ImagenCarruselAdapter(alHacerClic = { posicion ->
+        VisorImagenFragment.nuevaInstancia(rutasImagenesActuales, posicion).show(parentFragmentManager, "VisorImagenFragment")
+    })
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        binding.carruselImagenes.adapter = adapterCarrusel
 
         binding.botonComprarAhora.setOnClickListener {
             findNavController().navigate(
@@ -50,7 +58,15 @@ class DetalleArticuloFragment :
                 binding.descripcionArticulo.text = detalle.articulo.descripcion
                 binding.nombreVendedor.text = detalle.nombreVendedor
                 binding.ratingVendedor.rating = detalle.ratingVendedor
-                binding.imagenArticulo.cargarFotoArticulo(detalle.articulo.rutaImagen)
+
+                rutasImagenesActuales = detalle.articulo.rutasImagenes
+                adapterCarrusel.actualizar(detalle.articulo.rutasImagenes)
+                mediadorIndicador?.detach()
+                binding.indicadorCarrusel.visibility = if (detalle.articulo.rutasImagenes.size > 1) View.VISIBLE else View.GONE
+                if (detalle.articulo.rutasImagenes.size > 1) {
+                    mediadorIndicador = TabLayoutMediator(binding.indicadorCarrusel, binding.carruselImagenes) { _, _ -> }
+                    mediadorIndicador?.attach()
+                }
             }
         }
 

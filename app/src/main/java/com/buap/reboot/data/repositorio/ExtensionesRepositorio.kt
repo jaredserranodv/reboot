@@ -22,6 +22,7 @@ fun ArticuloEntity.aDominio() = Articulo(
     estadoArticulo = EstadoArticulo.desdeEtiqueta(estadoArticulo),
     ciudad = ciudad,
     fechaPublicacion = fechaPublicacion,
-    rutaImagen = rutaImagen,
-    disponible = disponible
+    rutasImagenes = rutasImagenes?.split(",")?.map { it.trim() }?.filter { it.isNotBlank() } ?: emptyList(),
+    disponible = disponible,
+    cantidadDisponible = cantidadDisponible
 )

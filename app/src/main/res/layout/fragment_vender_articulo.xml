@@ -67,15 +67,21 @@
                 android:layout_weight="1" />
         </LinearLayout>
 
+        <TextView
+            android:id="@+id/tituloSeccionInformacion"
+            style="@style/Widget.Reboot.EncabezadoSeccion"
+            android:text="@string/vender_seccion_informacion"
+            app:layout_constraintTop_toBottomOf="@id/contenedorFotos" />
+
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/contenedorTitulo"
             style="@style/Widget.Reboot.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="8dp"
             android:hint="@string/vender_campo_titulo"
             app:startIconDrawable="@drawable/ic_edit"
-            app:layout_constraintTop_toBottomOf="@id/contenedorFotos">
+            app:layout_constraintTop_toBottomOf="@id/tituloSeccionInformacion">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/campoTitulo"
@@ -144,17 +150,23 @@
                 android:inputType="none" />
         </com.google.android.material.textfield.TextInputLayout>
 
+        <TextView
+            android:id="@+id/tituloSeccionPrecioUbicacion"
+            style="@style/Widget.Reboot.EncabezadoSeccion"
+            android:text="@string/vender_seccion_precio_ubicacion"
+            app:layout_constraintTop_toBottomOf="@id/contenedorEstado" />
+
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/contenedorPrecio"
             style="@style/Widget.Reboot.TextInputLayout.OutlinedBox"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="8dp"
             android:hint="@string/vender_precio"
             app:startIconDrawable="@drawable/ic_price"
             app:layout_constraintEnd_toStartOf="@id/contenedorCiudad"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/contenedorEstado">
+            app:layout_constraintTop_toBottomOf="@id/tituloSeccionPrecioUbicacion">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/campoPrecio"
@@ -171,12 +183,12 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="8dp"
             android:hint="@string/vender_ciudad"
             app:startIconDrawable="@drawable/ic_location"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/contenedorPrecio"
-            app:layout_constraintTop_toBottomOf="@id/contenedorEstado">
+            app:layout_constraintTop_toBottomOf="@id/tituloSeccionPrecioUbicacion">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/campoCiudad"
@@ -187,6 +199,26 @@
                 android:inputType="text" />
         </com.google.android.material.textfield.TextInputLayout>
 
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/contenedorCantidad"
+            style="@style/Widget.Reboot.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="@string/vender_cantidad_disponible"
+            app:startIconDrawable="@drawable/ic_caja"
+            app:layout_constraintTop_toBottomOf="@id/contenedorPrecio">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/campoCantidad"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp"
+                android:inputType="number"
+                android:text="1" />
+        </com.google.android.material.textfield.TextInputLayout>
+
         <ProgressBar
             android:id="@+id/indicadorCarga"
             android:layout_width="wrap_content"
@@ -195,7 +227,7 @@
             android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/contenedorPrecio" />
+            app:layout_constraintTop_toBottomOf="@id/contenedorCantidad" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/botonPublicar"

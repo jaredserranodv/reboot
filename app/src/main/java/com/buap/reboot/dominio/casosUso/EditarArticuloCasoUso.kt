@@ -16,7 +16,7 @@ class EditarArticuloCasoUso(
         precio: Double,
         estadoArticulo: EstadoArticulo,
         ciudad: String,
-        rutaImagen: String?
+        nuevaFotoPrincipal: String?
     ): Resultado<Unit> {
         if (!Validadores.esCampoNoVacio(titulo) || !Validadores.esCampoNoVacio(descripcion)) {
             return Resultado.Error("Titulo y descripcion son obligatorios")
@@ -28,6 +28,13 @@ class EditarArticuloCasoUso(
         val articulo = repositorioArticulos.obtenerPorId(idArticulo)
             ?: return Resultado.Error("El articulo ya no existe")
 
+        // Editar solo permite cambiar la foto principal; las fotos 2 y 3 (si existian) se preservan tal cual.
+        val rutasImagenes = if (nuevaFotoPrincipal != null) {
+            listOf(nuevaFotoPrincipal) + articulo.rutasImagenes.drop(1)
+        } else {
+            articulo.rutasImagenes
+        }
+
         repositorioArticulos.actualizar(
             articulo.copy(
                 titulo = titulo.trim(),
@@ -36,7 +43,7 @@ class EditarArticuloCasoUso(
                 precio = precio,
                 estadoArticulo = estadoArticulo,
                 ciudad = ciudad.trim(),
-                rutaImagen = rutaImagen ?: articulo.rutaImagen
+                rutasImagenes = rutasImagenes
             )
         )
         return Resultado.Exito(Unit)

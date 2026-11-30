@@ -17,16 +17,24 @@ class MisComprasFragment : FragmentBase<FragmentMisComprasBinding>(FragmentMisCo
         FabricaViewModel { MisComprasViewModel(inyector.obtenerMisComprasCasoUso, inyector.obtenerSesionActualCasoUso) }
     }
 
-    private val adapter = CompraAdapter { compra ->
-        findNavController().navigate(
-            R.id.accion_compras_a_resena,
-            Bundle().apply {
-                putLong("idTransaccion", compra.transaccion.id)
-                putLong("idArticulo", compra.articulo.id)
-                putLong("idVendedor", compra.articulo.idVendedor)
-            }
-        )
-    }
+    private val adapter = CompraAdapter(
+        alHacerClicResenar = { compra ->
+            findNavController().navigate(
+                R.id.accion_compras_a_resena,
+                Bundle().apply {
+                    putLong("idTransaccion", compra.transaccion.id)
+                    putLong("idArticulo", compra.articulo.id)
+                    putLong("idVendedor", compra.articulo.idVendedor)
+                }
+            )
+        },
+        alHacerClicVerPedido = { compra ->
+            findNavController().navigate(
+                R.id.accion_compras_a_seguimiento,
+                Bundle().apply { putLong("idTransaccion", compra.transaccion.id) }
+            )
+        }
+    )
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)

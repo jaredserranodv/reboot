@@ -42,6 +42,7 @@ class NotificacionAdapter(
                 TipoNotificacion.MENSAJE -> R.drawable.ic_email to contexto.getColor(R.color.reboot_enlace)
                 TipoNotificacion.OFERTA -> R.drawable.ic_label to contexto.getColor(R.color.reboot_acento)
                 TipoNotificacion.PAGO_CONFIRMADO -> R.drawable.ic_check to contexto.getColor(R.color.reboot_exito)
+                TipoNotificacion.ENVIO -> R.drawable.ic_camion to contexto.getColor(R.color.reboot_enlace)
                 TipoNotificacion.RECORDATORIO -> R.drawable.ic_calendar to contexto.getColor(R.color.reboot_recordatorio)
             }
         }

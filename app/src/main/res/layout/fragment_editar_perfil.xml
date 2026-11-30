@@ -43,28 +43,33 @@
             app:layout_constraintTop_toTopOf="parent"
             app:tint="@color/reboot_texto_secundario" />
 
-        <!-- TODO: definir mecanismo real de captura/almacenamiento de foto de perfil -->
+        <!-- TODO: definir mecanismo real de almacenamiento de foto de perfil (hoy solo preview local) -->
         <ImageView
             android:id="@+id/iconoCamara"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            android:background="@drawable/ic_launcher_background"
-            android:contentDescription="@null"
-            android:padding="6dp"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/editar_perfil_cambiar_foto"
             android:src="@drawable/ic_edit"
             app:layout_constraintBottom_toBottomOf="@id/iconoFotoPerfil"
             app:layout_constraintEnd_toEndOf="@id/iconoFotoPerfil"
-            app:tint="@color/white" />
+            app:tint="@color/reboot_texto_secundario" />
+
+        <TextView
+            android:id="@+id/tituloSeccionInformacionPersonal"
+            style="@style/Widget.Reboot.EncabezadoSeccion"
+            android:text="@string/editar_perfil_seccion_informacion_personal"
+            app:layout_constraintTop_toBottomOf="@id/iconoFotoPerfil" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/contenedorNombre"
             style="@style/Widget.Reboot.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="8dp"
             android:hint="@string/editar_perfil_campo_nombre"
             app:startIconDrawable="@drawable/ic_person"
-            app:layout_constraintTop_toBottomOf="@id/iconoFotoPerfil">
+            app:layout_constraintTop_toBottomOf="@id/tituloSeccionInformacionPersonal">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/campoNombre"
@@ -81,7 +86,11 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
+            android:enabled="false"
             android:hint="@string/registro_correo"
+            app:boxBackgroundColor="@color/reboot_tarjeta"
+            app:boxStrokeWidth="0dp"
+            app:boxStrokeWidthFocused="0dp"
             app:startIconDrawable="@drawable/ic_email"
             app:layout_constraintTop_toBottomOf="@id/contenedorNombre">
 
@@ -89,8 +98,10 @@
                 android:id="@+id/campoCorreo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:enabled="false"
                 android:focusable="false"
                 android:cursorVisible="false"
+                android:textColor="@color/reboot_texto_secundario"
                 android:paddingTop="16dp"
                 android:paddingBottom="16dp"
                 android:inputType="none" />

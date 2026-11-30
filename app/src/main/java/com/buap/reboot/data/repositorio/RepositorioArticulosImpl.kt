@@ -46,7 +46,8 @@ class RepositorioArticulosImpl(private val articuloDao: ArticuloDao) : Repositor
         estadoArticulo = estadoArticulo.etiqueta,
         ciudad = ciudad,
         fechaPublicacion = fechaPublicacion,
-        rutaImagen = rutaImagen,
-        disponible = disponible
+        rutasImagenes = rutasImagenes.joinToString(","),
+        disponible = disponible,
+        cantidadDisponible = cantidadDisponible
     )
 }

@@ -24,7 +24,8 @@ class VenderArticuloViewModel(
         precioTexto: String,
         estadoArticulo: EstadoArticulo,
         ciudad: String,
-        rutaImagen: String?
+        rutasImagenes: List<String>,
+        cantidadTexto: String
     ) {
         val idVendedor = obtenerSesionActualCasoUso.ejecutar()?.id
         if (idVendedor == null) {
@@ -38,6 +39,12 @@ class VenderArticuloViewModel(
             return
         }
 
+        val cantidadDisponible = cantidadTexto.toIntOrNull()
+        if (cantidadDisponible == null || cantidadDisponible < 1) {
+            _estado.value = EstadoVenderArticulo(error = "La cantidad disponible debe ser un entero positivo")
+            return
+        }
+
         _estado.value = EstadoVenderArticulo(cargando = true)
         val resultado = publicarArticuloCasoUso.ejecutar(
             idVendedor = idVendedor,
@@ -48,7 +55,8 @@ class VenderArticuloViewModel(
             estadoArticulo = estadoArticulo,
             ciudad = ciudad,
             fechaPublicacion = LocalDate.now().toString(),
-            rutaImagen = rutaImagen
+            rutasImagenes = rutasImagenes,
+            cantidadDisponible = cantidadDisponible
         )
         _estado.value = when (resultado) {
             is Resultado.Exito -> EstadoVenderArticulo(publicadoExitosamente = true)

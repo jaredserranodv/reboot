@@ -4,6 +4,7 @@ enum class TipoNotificacion(val etiqueta: String) {
     MENSAJE("mensaje"),
     OFERTA("oferta"),
     PAGO_CONFIRMADO("pago_confirmado"),
+    ENVIO("envio"),
     RECORDATORIO("recordatorio");
 
     companion object {

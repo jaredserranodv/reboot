@@ -33,7 +33,7 @@ class EditarArticuloViewModel(
         precioTexto: String,
         estadoArticulo: EstadoArticulo,
         ciudad: String,
-        rutaImagen: String?
+        nuevaFotoPrincipal: String?
     ) {
         val precio = precioTexto.toDoubleOrNull()
         if (precio == null) {
@@ -50,7 +50,7 @@ class EditarArticuloViewModel(
             precio = precio,
             estadoArticulo = estadoArticulo,
             ciudad = ciudad,
-            rutaImagen = rutaImagen
+            nuevaFotoPrincipal = nuevaFotoPrincipal
         )
         _estado.value = when (resultado) {
             is Resultado.Exito -> (_estado.value ?: EstadoEditarArticulo()).copy(cargando = false, guardadoExitosamente = true)

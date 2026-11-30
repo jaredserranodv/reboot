@@ -28,6 +28,8 @@ data class ArticuloEntity(
     @ColumnInfo(name = "estado_articulo") val estadoArticulo: String,
     val ciudad: String,
     @ColumnInfo(name = "fecha_publicacion") val fechaPublicacion: String,
-    @ColumnInfo(name = "ruta_imagen") val rutaImagen: String?,
-    @ColumnInfo(defaultValue = "1") val disponible: Boolean = true
+    // Hasta 3 rutas separadas por coma (sin backend real todavia, se mantiene como columna simple).
+    @ColumnInfo(name = "rutas_imagenes") val rutasImagenes: String?,
+    @ColumnInfo(defaultValue = "1") val disponible: Boolean = true,
+    @ColumnInfo(name = "cantidad_disponible", defaultValue = "1") val cantidadDisponible: Int = 1
 )

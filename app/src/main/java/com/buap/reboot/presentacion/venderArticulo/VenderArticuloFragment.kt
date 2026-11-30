@@ -16,7 +16,6 @@ import com.buap.reboot.presentacion.comun.FragmentBase
 import com.buap.reboot.presentacion.comun.SelectorFotoView
 import com.buap.reboot.presentacion.comun.tomarPermisoPersistente
 
-// TODO: la tabla articulos solo soporta una ruta_imagen; se usa la primera foto seleccionada
 class VenderArticuloFragment :
     FragmentBase<FragmentVenderArticuloBinding>(FragmentVenderArticuloBinding::inflate) {
 
@@ -66,7 +65,8 @@ class VenderArticuloFragment :
                 precioTexto = binding.campoPrecio.text?.toString().orEmpty(),
                 estadoArticulo = EstadoArticulo.desdeEtiqueta(binding.campoEstado.text.toString()),
                 ciudad = binding.campoCiudad.text?.toString().orEmpty(),
-                rutaImagen = fotosSeleccionadas.firstOrNull { it != null }?.toString()
+                rutasImagenes = fotosSeleccionadas.filterNotNull().map { it.toString() },
+                cantidadTexto = binding.campoCantidad.text?.toString().orEmpty()
             )
         }
 

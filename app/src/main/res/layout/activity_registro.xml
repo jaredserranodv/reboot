@@ -30,14 +30,22 @@
             android:layout_height="wrap_content"
             android:padding="24dp">
 
+            <TextView
+                android:id="@+id/tituloSeccionDatosPersonales"
+                style="@style/Widget.Reboot.EncabezadoSeccion"
+                android:layout_marginTop="0dp"
+                android:text="@string/registro_seccion_datos_personales"
+                app:layout_constraintTop_toTopOf="parent" />
+
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/contenedorNombre"
                 style="@style/Widget.Reboot.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
                 android:hint="@string/registro_nombre"
                 app:startIconDrawable="@drawable/ic_person"
-                app:layout_constraintTop_toTopOf="parent">
+                app:layout_constraintTop_toBottomOf="@id/tituloSeccionDatosPersonales">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/campoNombre"
@@ -87,15 +95,21 @@
                     android:maxLength="12" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <TextView
+                android:id="@+id/tituloSeccionSeguridad"
+                style="@style/Widget.Reboot.EncabezadoSeccion"
+                android:text="@string/registro_seccion_seguridad"
+                app:layout_constraintTop_toBottomOf="@id/contenedorTelefono" />
+
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/contenedorPreguntaSeguridad"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="8dp"
                 android:hint="@string/registro_pregunta_seguridad"
                 app:startIconDrawable="@drawable/ic_security"
-                app:layout_constraintTop_toBottomOf="@id/contenedorTelefono">
+                app:layout_constraintTop_toBottomOf="@id/tituloSeccionSeguridad">
 
                 <AutoCompleteTextView
                     android:id="@+id/campoPreguntaSeguridad"

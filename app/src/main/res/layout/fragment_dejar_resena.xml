@@ -52,26 +52,38 @@
                 app:layout_constraintTop_toBottomOf="@id/tituloArticulo"
                 tools:text="$450" />
 
+            <TextView
+                android:id="@+id/tituloSeccionCalificacion"
+                style="@style/Widget.Reboot.EncabezadoSeccion"
+                android:text="@string/resena_seccion_calificacion"
+                app:layout_constraintTop_toBottomOf="@id/precioArticulo" />
+
             <RatingBar
                 android:id="@+id/selectorEstrellas"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="8dp"
                 android:numStars="5"
                 android:rating="5"
                 android:stepSize="1"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/precioArticulo" />
+                app:layout_constraintTop_toBottomOf="@id/tituloSeccionCalificacion" />
+
+            <TextView
+                android:id="@+id/tituloSeccionComentario"
+                style="@style/Widget.Reboot.EncabezadoSeccion"
+                android:text="@string/resena_comentario"
+                app:layout_constraintTop_toBottomOf="@id/selectorEstrellas" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/contenedorComentario"
                 style="@style/Widget.Reboot.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="8dp"
                 android:hint="@string/resena_comentario"
                 app:startIconDrawable="@drawable/ic_description"
-                app:layout_constraintTop_toBottomOf="@id/selectorEstrellas">
+                app:layout_constraintTop_toBottomOf="@id/tituloSeccionComentario">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/campoComentario"
@@ -83,14 +95,20 @@
                     android:minLines="3" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <TextView
+                android:id="@+id/tituloSeccionRecomendacion"
+                style="@style/Widget.Reboot.EncabezadoSeccion"
+                android:text="@string/resena_seccion_recomendacion"
+                app:layout_constraintTop_toBottomOf="@id/contenedorComentario" />
+
             <CheckBox
                 android:id="@+id/casillaRecomendado"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="8dp"
                 android:checked="true"
                 android:text="@string/resena_recomendaria"
-                app:layout_constraintTop_toBottomOf="@id/contenedorComentario" />
+                app:layout_constraintTop_toBottomOf="@id/tituloSeccionRecomendacion" />
 
             <ProgressBar
                 android:id="@+id/indicadorCarga"

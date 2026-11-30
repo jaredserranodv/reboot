@@ -8,6 +8,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.buap.reboot.R
 import com.buap.reboot.databinding.ItemPublicacionBinding
 import com.buap.reboot.dominio.modelo.Articulo
+import com.buap.reboot.dominio.modelo.fotoPrincipal
 
 class PublicacionAdapter(
     private val alHacerClicEditar: (Articulo) -> Unit,
@@ -29,7 +30,7 @@ class PublicacionAdapter(
 
         fun enlazar(articulo: Articulo) {
             val contexto = binding.root.context
-            binding.tarjeta.cargarImagenArticulo(articulo.rutaImagen)
+            binding.tarjeta.cargarImagenArticulo(articulo.fotoPrincipal)
             binding.tarjeta.titulo = articulo.titulo
             binding.tarjeta.subtitulo = "$${articulo.precio.toInt()}"
             binding.tarjeta.limpiarAcciones()

@@ -10,6 +10,10 @@ data class Articulo(
     val estadoArticulo: EstadoArticulo,
     val ciudad: String,
     val fechaPublicacion: String,
-    val rutaImagen: String?,
-    val disponible: Boolean = true
+    val rutasImagenes: List<String> = emptyList(),
+    val disponible: Boolean = true,
+    val cantidadDisponible: Int = 1
 )
+
+/** Foto de portada: la primera de la lista, usada en todas las miniaturas (grids, carrito, etc.). */
+val Articulo.fotoPrincipal: String? get() = rutasImagenes.firstOrNull()

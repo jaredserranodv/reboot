@@ -4,10 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
-import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.updatePadding
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.viewbinding.ViewBinding
@@ -24,6 +21,12 @@ abstract class FragmentBase<B : ViewBinding>(
 
     protected val inyector: Inyector get() = (requireActivity().application as AplicacionReboot).inyector
 
+    // Cada pestana tiene su propio NavHostFragment que nunca se destruye (solo se oculta al
+    // cambiar de pestana), asi que onViewCreated no vuelve a dispararse al regresar a una
+    // pantalla ya creada. Sin esto, los iconos de la barra de estado quedarian con el valor que
+    // dejo la ultima pantalla visible (p. ej. una con toolbar oscuro) en vez de los propios.
+    private var iconosBarraEstadoOscuros = true
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -35,22 +38,37 @@ abstract class FragmentBase<B : ViewBinding>(
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        view.findViewById<com.google.android.material.appbar.MaterialToolbar?>(com.buap.reboot.R.id.toolbar)?.let { toolbar ->
-            WindowCompat.getInsetsController(requireActivity().window, requireActivity().window.decorView).isAppearanceLightStatusBars = false
-            val paddingSuperiorOriginal = toolbar.paddingTop
-            ViewCompat.setOnApplyWindowInsetsListener(toolbar) { v, insets ->
-                val statusBarTop = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top
-                v.updatePadding(top = paddingSuperiorOriginal + statusBarTop)
-                insets
-            }
-            ViewCompat.requestApplyInsets(toolbar)
+        val toolbar = view.findViewById<com.google.android.material.appbar.MaterialToolbar?>(com.buap.reboot.R.id.toolbar)
+        iconosBarraEstadoOscuros = toolbar == null
 
-            if (toolbar.navigationIcon != null) {
-                toolbar.setNavigationOnClickListener {
-                    findNavController().navigateUp()
-                }
+        aplicarInsetsEdgeToEdge(
+            ventana = requireActivity().window,
+            vistaRaiz = view,
+            toolbar = toolbar,
+            iconosBarraEstadoOscuros = iconosBarraEstadoOscuros
+        )
+
+        if (toolbar?.navigationIcon != null) {
+            toolbar.setNavigationOnClickListener {
+                findNavController().navigateUp()
             }
         }
+    }
+
+    override fun onHiddenChanged(hidden: Boolean) {
+        super.onHiddenChanged(hidden)
+        if (!hidden) restaurarIconosBarraEstado()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        restaurarIconosBarraEstado()
+    }
+
+    private fun restaurarIconosBarraEstado() {
+        if (_binding == null) return
+        WindowCompat.getInsetsController(requireActivity().window, requireActivity().window.decorView)
+            .isAppearanceLightStatusBars = iconosBarraEstadoOscuros
     }
 
     override fun onDestroyView() {

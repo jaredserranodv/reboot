@@ -1,18 +1,26 @@
 package com.buap.reboot.presentacion.busqueda
 
+import android.os.Bundle
+import android.view.View
 import android.view.inputmethod.EditorInfo
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
+import androidx.recyclerview.widget.GridLayoutManager
 import com.google.android.material.chip.Chip
 import com.buap.reboot.R
 import com.buap.reboot.databinding.FragmentBuscarBinding
+import com.buap.reboot.presentacion.comun.FabricaViewModel
 import com.buap.reboot.presentacion.comun.FragmentBase
+
+private const val COLUMNAS_CATEGORIAS = 2
 
 class BuscarFragment : FragmentBase<FragmentBuscarBinding>(FragmentBuscarBinding::inflate) {
 
-    private val viewModel: BuscarViewModel by viewModels()
+    private val viewModel: BuscarViewModel by viewModels {
+        FabricaViewModel { BuscarViewModel(inyector.obtenerBusquedasRecientesCasoUso, inyector.registrarBusquedaRecienteCasoUso) }
+    }
 
-    override fun onViewCreated(view: android.view.View, savedInstanceState: android.os.Bundle?) {
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
         binding.campoBusqueda.setOnEditorActionListener { campo, accion, _ ->
@@ -24,15 +32,11 @@ class BuscarFragment : FragmentBase<FragmentBuscarBinding>(FragmentBuscarBinding
             }
         }
 
-        resources.getStringArray(R.array.categorias_populares).forEach { categoria ->
-            binding.grupoCategorias.addView(crearChip(categoria) {
-                viewModel.registrarBusqueda(categoria)
-                findNavController().navigate(
-                    R.id.accion_buscar_a_resultados,
-                    android.os.Bundle().apply { putString("categoria", categoria.trim()) }
-                )
-            })
-        }
+        binding.listaCategorias.layoutManager = GridLayoutManager(requireContext(), COLUMNAS_CATEGORIAS)
+        binding.listaCategorias.adapter = CategoriaAdapter(
+            categorias = resources.getStringArray(R.array.categorias_populares).toList(),
+            alHacerClic = { categoria -> irAResultadosPorCategoria(categoria) }
+        )
 
         viewModel.estado.observe(viewLifecycleOwner) { estado ->
             binding.grupoRecientes.removeAllViews()
@@ -42,12 +46,30 @@ class BuscarFragment : FragmentBase<FragmentBuscarBinding>(FragmentBuscarBinding
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        viewModel.cargar()
+    }
+
+    override fun onHiddenChanged(hidden: Boolean) {
+        super.onHiddenChanged(hidden)
+        if (!hidden) viewModel.cargar()
+    }
+
+    private fun irAResultadosPorCategoria(categoria: String) {
+        viewModel.registrarBusqueda(categoria)
+        findNavController().navigate(
+            R.id.accion_buscar_a_resultados,
+            Bundle().apply { putString("categoria", categoria.trim()) }
+        )
+    }
+
     private fun buscar(texto: String) {
         if (texto.isBlank()) return
         viewModel.registrarBusqueda(texto)
         findNavController().navigate(
             R.id.accion_buscar_a_resultados,
-            android.os.Bundle().apply { putString("texto", texto) }
+            Bundle().apply { putString("texto", texto) }
         )
     }
 

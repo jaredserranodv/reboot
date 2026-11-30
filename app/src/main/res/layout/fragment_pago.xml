@@ -70,21 +70,31 @@
             app:layout_constraintTop_toTopOf="@id/etiquetaTotal"
             tools:text="$3,200" />
 
+        <TextView
+            android:id="@+id/tituloSeccionTarjeta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/pago_seccion_metodo_pago"
+            android:textAppearance="@style/TextAppearance.Reboot.Titulo"
+            android:textSize="16sp"
+            app:layout_constraintTop_toBottomOf="@id/etiquetaTotal" />
+
         <RadioGroup
             android:id="@+id/grupoMetodosPago"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="8dp"
             android:orientation="vertical"
             android:visibility="gone"
-            app:layout_constraintTop_toBottomOf="@id/etiquetaTotal" />
+            app:layout_constraintTop_toBottomOf="@id/tituloSeccionTarjeta" />
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/contenedorNumeroTarjeta"
             style="@style/Widget.Reboot.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="12dp"
             android:hint="@string/pago_numero_tarjeta"
             app:startIconDrawable="@drawable/ic_credit_card"
             app:layout_constraintTop_toBottomOf="@id/grupoMetodosPago">
@@ -147,24 +157,128 @@
             android:text="@string/pago_guardar_tarjeta"
             app:layout_constraintTop_toBottomOf="@id/contenedorCvv" />
 
+        <TextView
+            android:id="@+id/tituloSeccionDireccion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/pago_seccion_direccion_envio"
+            android:textAppearance="@style/TextAppearance.Reboot.Titulo"
+            android:textSize="16sp"
+            app:layout_constraintTop_toBottomOf="@id/casillaGuardarTarjeta" />
+
+        <RadioGroup
+            android:id="@+id/grupoDirecciones"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@id/tituloSeccionDireccion" />
+
         <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/contenedorDireccionEnvio"
+            android:id="@+id/contenedorCalle"
             style="@style/Widget.Reboot.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:hint="@string/pago_direccion_envio"
+            android:hint="@string/direcciones_campo_calle"
             app:startIconDrawable="@drawable/ic_location"
-            app:layout_constraintTop_toBottomOf="@id/casillaGuardarTarjeta">
+            app:layout_constraintTop_toBottomOf="@id/grupoDirecciones">
 
             <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/campoDireccionEnvio"
+                android:id="@+id/campoCalle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:paddingTop="16dp"
                 android:paddingBottom="16dp"
                 android:inputType="textPostalAddress" />
         </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/contenedorColonia"
+            style="@style/Widget.Reboot.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="@string/direcciones_campo_colonia"
+            app:startIconDrawable="@drawable/ic_location"
+            app:layout_constraintTop_toBottomOf="@id/contenedorCalle">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/campoColonia"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp"
+                android:inputType="text" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/contenedorCiudad"
+            style="@style/Widget.Reboot.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="@string/direcciones_campo_ciudad"
+            app:startIconDrawable="@drawable/ic_location"
+            app:layout_constraintTop_toBottomOf="@id/contenedorColonia">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/campoCiudad"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp"
+                android:inputType="text" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/contenedorCodigoPostal"
+            style="@style/Widget.Reboot.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="@string/direcciones_campo_codigo_postal"
+            app:startIconDrawable="@drawable/ic_location"
+            app:layout_constraintTop_toBottomOf="@id/contenedorCiudad">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/campoCodigoPostal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp"
+                android:inputType="number" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/contenedorTelefonoDireccion"
+            style="@style/Widget.Reboot.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="@string/direcciones_campo_telefono"
+            app:startIconDrawable="@drawable/ic_phone"
+            app:layout_constraintTop_toBottomOf="@id/contenedorCodigoPostal">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/campoTelefonoDireccion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp"
+                android:inputType="phone"
+                android:maxLength="12" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <CheckBox
+            android:id="@+id/casillaGuardarDireccion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/pago_guardar_direccion"
+            app:layout_constraintTop_toBottomOf="@id/contenedorTelefonoDireccion" />
 
         <ProgressBar
             android:id="@+id/indicadorCarga"
@@ -174,7 +288,7 @@
             android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/contenedorDireccionEnvio" />
+            app:layout_constraintTop_toBottomOf="@id/casillaGuardarDireccion" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/botonConfirmarPago"

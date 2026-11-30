@@ -18,7 +18,8 @@ class PublicarArticuloCasoUso(
         estadoArticulo: EstadoArticulo,
         ciudad: String,
         fechaPublicacion: String,
-        rutaImagen: String?
+        rutasImagenes: List<String>,
+        cantidadDisponible: Int = 1
     ): Resultado<Long> {
         if (!Validadores.esCampoNoVacio(titulo) || !Validadores.esCampoNoVacio(descripcion)) {
             return Resultado.Error("Titulo y descripcion son obligatorios")
@@ -29,8 +30,11 @@ class PublicarArticuloCasoUso(
         if (precio <= 0) {
             return Resultado.Error("El precio debe ser mayor a cero")
         }
-        if (rutaImagen.isNullOrBlank()) {
+        if (rutasImagenes.isEmpty()) {
             return Resultado.Error("Agrega al menos una foto del articulo")
+        }
+        if (cantidadDisponible < 1) {
+            return Resultado.Error("La cantidad disponible debe ser al menos 1")
         }
 
         val articulo = Articulo(
@@ -43,7 +47,8 @@ class PublicarArticuloCasoUso(
             estadoArticulo = estadoArticulo,
             ciudad = ciudad.trim(),
             fechaPublicacion = fechaPublicacion,
-            rutaImagen = rutaImagen
+            rutasImagenes = rutasImagenes,
+            cantidadDisponible = cantidadDisponible
         )
         return Resultado.Exito(repositorioArticulos.publicar(articulo))
     }

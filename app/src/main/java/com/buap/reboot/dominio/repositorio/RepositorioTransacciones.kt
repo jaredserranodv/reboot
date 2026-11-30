@@ -7,4 +7,5 @@ interface RepositorioTransacciones {
     fun obtenerPorComprador(idComprador: Long): List<Transaccion>
     fun obtenerPorArticulo(idArticulo: Long): Transaccion?
     fun obtenerPorId(idTransaccion: Long): Transaccion?
+    fun actualizar(transaccion: Transaccion)
 }

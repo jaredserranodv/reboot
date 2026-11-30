@@ -20,6 +20,10 @@ class RepositorioTransaccionesImpl(private val transaccionDao: TransaccionDao) :
     override fun obtenerPorId(idTransaccion: Long): Transaccion? =
         enIO { transaccionDao.obtenerPorId(idTransaccion) }?.aDominio()
 
+    override fun actualizar(transaccion: Transaccion) {
+        enIO { transaccionDao.actualizar(transaccion.aEntidad(id = transaccion.id)) }
+    }
+
     private fun TransaccionEntity.aDominio() = Transaccion(
         id = id,
         idArticulo = idArticulo,
@@ -27,15 +31,18 @@ class RepositorioTransaccionesImpl(private val transaccionDao: TransaccionDao) :
         totalPagado = totalPagado,
         estado = EstadoTransaccion.desdeEtiqueta(estado),
         fecha = fecha,
-        direccionEnvio = direccionEnvio
+        direccionEnvio = direccionEnvio,
+        fechaEntregaEstimada = fechaEntregaEstimada
     )
 
-    private fun Transaccion.aEntidad() = TransaccionEntity(
+    private fun Transaccion.aEntidad(id: Long = 0) = TransaccionEntity(
+        id = id,
         idArticulo = idArticulo,
         idComprador = idComprador,
         totalPagado = totalPagado,
         estado = estado.etiqueta,
         fecha = fecha,
-        direccionEnvio = direccionEnvio
+        direccionEnvio = direccionEnvio,
+        fechaEntregaEstimada = fechaEntregaEstimada
     )
 }

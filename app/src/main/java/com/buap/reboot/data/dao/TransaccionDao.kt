@@ -3,6 +3,7 @@ package com.buap.reboot.data.dao
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
+import androidx.room.Update
 import com.buap.reboot.data.bd.entidades.TransaccionEntity
 
 @Dao
@@ -19,4 +20,7 @@ interface TransaccionDao {
 
     @Insert
     suspend fun insertar(transaccion: TransaccionEntity): Long
+
+    @Update
+    suspend fun actualizar(transaccion: TransaccionEntity)
 }

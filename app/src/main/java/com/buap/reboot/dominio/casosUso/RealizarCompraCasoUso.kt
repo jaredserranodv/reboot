@@ -1,5 +1,6 @@
 package com.buap.reboot.dominio.casosUso
 
+import com.buap.reboot.dominio.modelo.ConfiguracionSeguimientoPedido
 import com.buap.reboot.dominio.modelo.DatosPago
 import com.buap.reboot.dominio.modelo.EstadoTransaccion
 import com.buap.reboot.dominio.modelo.Notificacion
@@ -11,6 +12,7 @@ import com.buap.reboot.dominio.repositorio.RepositorioNotificaciones
 import com.buap.reboot.dominio.repositorio.RepositorioTransacciones
 import com.buap.reboot.nucleo.Resultado
 import com.buap.reboot.nucleo.Validadores
+import java.time.LocalDateTime
 
 /** Pago simulado: no hay procesamiento real, solo validacion de formato y persistencia local. */
 class RealizarCompraCasoUso(
@@ -24,7 +26,8 @@ class RealizarCompraCasoUso(
         idComprador: Long,
         datosPago: DatosPago,
         direccionEnvio: String,
-        fecha: String
+        fecha: String,
+        cantidad: Int = 1
     ): Resultado<Transaccion> {
         if (!Validadores.esCvvValido(datosPago.cvv)) {
             return Resultado.Error("CVV invalido")
@@ -52,7 +55,7 @@ class RealizarCompraCasoUso(
 
         val articulo = repositorioArticulos.obtenerPorId(idArticulo)
             ?: return Resultado.Error("El articulo ya no esta disponible")
-        if (!articulo.disponible) {
+        if (!articulo.disponible || cantidad > articulo.cantidadDisponible || cantidad < 1) {
             return Resultado.Error("El articulo ya no esta disponible")
         }
 
@@ -60,13 +63,16 @@ class RealizarCompraCasoUso(
             id = 0,
             idArticulo = idArticulo,
             idComprador = idComprador,
-            totalPagado = articulo.precio,
+            totalPagado = articulo.precio * cantidad,
             estado = EstadoTransaccion.CONFIRMADA,
             fecha = fecha,
-            direccionEnvio = direccionEnvio
+            direccionEnvio = direccionEnvio,
+            fechaEntregaEstimada = LocalDateTime.now()
+                .plusHours(ConfiguracionSeguimientoPedido.HORAS_ENTREGA_ESTIMADA).toString()
         )
         val idTransaccion = repositorioTransacciones.registrar(transaccion)
-        repositorioArticulos.actualizar(articulo.copy(disponible = false))
+        val restante = articulo.cantidadDisponible - cantidad
+        repositorioArticulos.actualizar(articulo.copy(cantidadDisponible = restante, disponible = restante > 0))
 
         repositorioNotificaciones.registrar(
             Notificacion(

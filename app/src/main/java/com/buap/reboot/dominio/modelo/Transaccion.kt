@@ -7,5 +7,6 @@ data class Transaccion(
     val totalPagado: Double,
     val estado: EstadoTransaccion,
     val fecha: String,
-    val direccionEnvio: String
+    val direccionEnvio: String,
+    val fechaEntregaEstimada: String = ""
 )

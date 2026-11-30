@@ -22,10 +22,15 @@ class CarritoFragment : FragmentBase<FragmentCarritoBinding>(FragmentCarritoBind
         }
     }
 
-    private val adapter = CarritoAdapter(alHacerClicQuitar = {
-        viewModel.quitar(it.id)
-        (activity as? com.buap.reboot.MainActivity)?.actualizarBadgeCarrito()
-    })
+    private val adapter = CarritoAdapter(
+        alHacerClicQuitar = {
+            viewModel.quitar(it.id)
+            (activity as? com.buap.reboot.MainActivity)?.actualizarBadgeCarrito()
+        },
+        alAlternarSeleccion = { viewModel.alternarSeleccion(it.id) },
+        alIncrementarCantidad = { viewModel.incrementarCantidad(it.id) },
+        alDecrementarCantidad = { viewModel.decrementarCantidad(it.id) }
+    )
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -34,11 +39,16 @@ class CarritoFragment : FragmentBase<FragmentCarritoBinding>(FragmentCarritoBind
         binding.listaCarrito.adapter = adapter
 
         binding.botonPagar.setOnClickListener {
+            val estadoActual = viewModel.estado.value
+            val idsSeleccionados = estadoActual?.idsSeleccionados?.toList() ?: emptyList()
+            val cantidadesSeleccionadas = idsSeleccionados.map { estadoActual?.cantidadesSeleccionadas?.get(it) ?: 1 }
             findNavController().navigate(
                 R.id.accion_carrito_a_pago,
                 Bundle().apply {
                     putLong("idArticulo", 0L)
                     putBoolean("desdeCarrito", true)
+                    putLongArray("idsSeleccionados", idsSeleccionados.toLongArray())
+                    putIntArray("cantidadesSeleccionadas", cantidadesSeleccionadas.toIntArray())
                 }
             )
         }
@@ -46,8 +56,11 @@ class CarritoFragment : FragmentBase<FragmentCarritoBinding>(FragmentCarritoBind
         viewModel.estado.observe(viewLifecycleOwner) { estado ->
             binding.indicadorCarga.visibility = if (estado.cargando) View.VISIBLE else View.GONE
             adapter.submitList(estado.articulos)
+            adapter.actualizarSeleccion(estado.idsSeleccionados)
+            adapter.actualizarCantidades(estado.cantidadesSeleccionadas)
             binding.textoVacio.visibility = if (!estado.cargando && estado.articulos.isEmpty()) View.VISIBLE else View.GONE
-            binding.botonPagar.isEnabled = estado.articulos.isNotEmpty()
+            binding.totalCarrito.text = getString(R.string.carrito_total_formato, estado.totalSeleccionado.toInt())
+            binding.botonPagar.isEnabled = estado.haySeleccionados
         }
 
         viewModel.cargar()

@@ -61,6 +61,16 @@
         <action
             android:id="@+id/accion_compras_a_resena"
             app:destination="@id/dejarResenaFragment" />
+        <action
+            android:id="@+id/accion_compras_a_seguimiento"
+            app:destination="@id/seguimientoPedidoFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/seguimientoPedidoFragment"
+        android:name="com.buap.reboot.presentacion.seguimientoPedido.SeguimientoPedidoFragment"
+        android:label="@string/seguimiento_titulo">
+        <argument android:name="idTransaccion" app:argType="long" />
     </fragment>
 
     <fragment

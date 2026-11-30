@@ -30,14 +30,22 @@
             android:layout_height="wrap_content"
             android:padding="24dp">
 
+            <TextView
+                android:id="@+id/tituloSeccionDatosDireccion"
+                style="@style/Widget.Reboot.EncabezadoSeccion"
+                android:layout_marginTop="0dp"
+                android:text="@string/direcciones_seccion_datos_direccion"
+                app:layout_constraintTop_toTopOf="parent" />
+
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/contenedorEtiqueta"
                 style="@style/Widget.Reboot.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
                 android:hint="@string/direcciones_campo_etiqueta"
                 app:startIconDrawable="@drawable/ic_label"
-                app:layout_constraintTop_toTopOf="parent">
+                app:layout_constraintTop_toBottomOf="@id/tituloSeccionDatosDireccion">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/campoEtiqueta"

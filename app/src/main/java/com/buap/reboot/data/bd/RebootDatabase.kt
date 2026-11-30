@@ -26,7 +26,7 @@ import com.buap.reboot.data.dao.UsuarioDao
         UsuarioEntity::class, ArticuloEntity::class, TransaccionEntity::class, NotificacionEntity::class,
         ResenaEntity::class, DireccionEnvioEntity::class, MetodoPagoEntity::class, CarritoEntity::class
     ],
-    version = 5,
+    version = 8,
     exportSchema = false
 )
 abstract class RebootDatabase : RoomDatabase() {

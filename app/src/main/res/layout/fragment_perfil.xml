@@ -6,23 +6,13 @@
     android:layout_height="match_parent"
     android:background="@color/reboot_fondo">
 
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar"
-        style="@style/Widget.Reboot.Toolbar"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:title="@string/nav_perfil" />
-
     <androidx.core.widget.NestedScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/toolbar">
+        app:layout_constraintTop_toTopOf="parent">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -126,10 +116,16 @@
         </LinearLayout>
 
         <TextView
+            android:id="@+id/tituloSeccionMiCuenta"
+            style="@style/Widget.Reboot.EncabezadoSeccion"
+            android:text="@string/perfil_seccion_mi_cuenta"
+            app:layout_constraintTop_toBottomOf="@id/contenedorContadores" />
+
+        <TextView
             android:id="@+id/accesoMisPublicaciones"
             style="@style/AccesoPerfil"
             android:text="@string/perfil_mis_publicaciones"
-            app:layout_constraintTop_toBottomOf="@id/contenedorContadores" />
+            app:layout_constraintTop_toBottomOf="@id/tituloSeccionMiCuenta" />
 
         <TextView
             android:id="@+id/accesoVender"

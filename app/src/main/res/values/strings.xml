@@ -32,6 +32,15 @@
     <string name="recuperar_exito">Contraseña actualizada, ahora inicia sesión</string>
 
     <string name="compras_titulo">Mis compras</string>
+    <string name="compras_boton_ver_pedido">Ver pedido</string>
+
+    <string name="seguimiento_titulo">Seguimiento de pedido</string>
+    <string name="seguimiento_seccion_estado">Estado del pedido</string>
+    <string name="seguimiento_entrega_estimada">Entrega estimada: %1$s</string>
+    <string name="seguimiento_paso_confirmado">Pedido confirmado</string>
+    <string name="seguimiento_paso_preparando">Preparando pedido</string>
+    <string name="seguimiento_paso_en_camino">En camino</string>
+    <string name="seguimiento_paso_entregado">Entregado</string>
     <string name="compras_pestana_todas">Todas</string>
     <string name="compras_pestana_entregadas">Entregadas</string>
     <string name="compras_boton_resenar">Reseñar</string>
@@ -40,6 +49,8 @@
     <string name="resena_titulo">Dejar reseña</string>
     <string name="resena_comentario">Comentario</string>
     <string name="resena_recomendaria">Recomendaría a este vendedor</string>
+    <string name="resena_seccion_calificacion">Calificación</string>
+    <string name="resena_seccion_recomendacion">Recomendación</string>
     <string name="resena_boton_enviar">Enviar reseña</string>
     <string name="resena_enviada">¡Gracias por tu reseña!</string>
 
@@ -66,6 +77,7 @@
     <string name="direcciones_campo_predeterminada">Usar como predeterminada</string>
     <string name="direcciones_boton_guardar">Guardar dirección</string>
     <string name="direcciones_agregar_titulo">Agregar dirección</string>
+    <string name="direcciones_seccion_datos_direccion">Datos de la dirección</string>
     <string name="direcciones_editar_titulo">Editar dirección</string>
     <string name="direcciones_campo_calle">Calle y número</string>
     <string name="direcciones_campo_colonia">Colonia</string>
@@ -83,12 +95,15 @@
     <string name="metodos_pago_campo_predeterminado">Usar como predeterminado</string>
     <string name="metodos_pago_boton_guardar">Guardar tarjeta</string>
     <string name="metodos_pago_agregar_titulo">Agregar tarjeta</string>
+    <string name="metodos_pago_seccion_datos_tarjeta">Datos de la tarjeta</string>
     <string name="metodos_pago_campo_nombre_tarjeta">Nombre en la tarjeta</string>
     <string name="metodos_pago_campo_vencimiento">Vencimiento (MM/AA)</string>
     <string name="metodos_pago_footer_simulacion"></string>
     <string name="metodos_pago_error_vencimiento">Fecha de vencimiento invalida</string>
 
     <string name="registro_titulo">Crear cuenta</string>
+    <string name="registro_seccion_datos_personales">Datos personales</string>
+    <string name="registro_seccion_seguridad">Seguridad y contraseña</string>
     <string name="registro_nombre">Nombre completo</string>
     <string name="registro_correo">Correo electrónico</string>
     <string name="registro_telefono">Teléfono</string>
@@ -119,6 +134,7 @@
     <string name="resultados_filtros_cerrar">Cerrar</string>
 
     <string name="detalle_titulo">Vista de artículo</string>
+    <string name="visor_contador_formato">%1$d de %2$d</string>
 
     <string name="detalle_boton_comprar">Comprar ahora</string>
     <string name="detalle_vendedor_titulo">Vendedor</string>
@@ -131,8 +147,12 @@
     <string name="pago_fecha_vencimiento">MM/AA</string>
     <string name="pago_cvv">CVV</string>
     <string name="pago_direccion_envio">Dirección de envío</string>
+    <string name="pago_seccion_metodo_pago">Método de pago</string>
+    <string name="pago_seccion_direccion_envio">Dirección de envío</string>
     <string name="pago_guardar_tarjeta">Guardar esta tarjeta para futuras compras</string>
     <string name="pago_agregar_nueva_tarjeta">Agregar nueva tarjeta</string>
+    <string name="pago_guardar_direccion">Guardar esta dirección para futuras compras</string>
+    <string name="pago_agregar_nueva_direccion">Agregar nueva dirección</string>
     <string name="pago_boton_confirmar">Confirmar pago</string>
     <string name="pago_confirmado_titulo">¡Pago confirmado!</string>
 
@@ -146,19 +166,24 @@
     <string name="vender_foto_principal">Foto principal</string>
 
     <string name="carrito_titulo">Carrito</string>
+    <string name="carrito_header_titulo">Tu carrito</string>
     <string name="carrito_vacio">Tu carrito está vacío</string>
     <string name="carrito_boton_quitar">Quitar</string>
     <string name="carrito_boton_pagar">Pagar</string>
+    <string name="carrito_total_formato">Total: $%1$d</string>
     <string name="carrito_boton_agregar">Agregar al carrito</string>
     <string name="carrito_articulo_agregado">Artículo agregado al carrito</string>
     <string name="carrito_compra_confirmada">Compra confirmada</string>
     <string name="vender_fotos_titulo">Fotos (máximo 3)</string>
+    <string name="vender_seccion_informacion">Información del artículo</string>
+    <string name="vender_seccion_precio_ubicacion">Precio y ubicación</string>
     <string name="vender_campo_titulo">Título</string>
     <string name="vender_categoria">Categoría</string>
     <string name="vender_descripcion">Descripción</string>
     <string name="vender_estado">Estado del artículo</string>
     <string name="vender_precio">Precio</string>
     <string name="vender_ciudad">Ciudad</string>
+    <string name="vender_cantidad_disponible">Cantidad disponible</string>
     <string name="vender_boton_publicar">Publicar</string>
 
     <string name="editar_articulo_titulo">Editar artículo</string>
@@ -172,6 +197,7 @@
 
     <string name="perfil_publicaciones">Publicaciones</string>
     <string name="perfil_compras">Compras</string>
+    <string name="perfil_seccion_mi_cuenta">Mi cuenta</string>
     <string name="perfil_mis_publicaciones">Mis publicaciones</string>
     <string name="perfil_mis_compras">Mis compras</string>
     <string name="perfil_metodos_pago">Métodos de pago</string>
@@ -179,6 +205,8 @@
     <string name="perfil_cerrar_sesion">Cerrar sesión</string>
 
     <string name="editar_perfil_titulo">Editar perfil</string>
+    <string name="editar_perfil_seccion_informacion_personal">Información personal</string>
+    <string name="editar_perfil_cambiar_foto">Cambiar foto de perfil</string>
     <string name="editar_perfil_campo_nombre">Nombre completo</string>
     <string name="editar_perfil_campo_telefono">Teléfono</string>
     <string name="editar_perfil_boton_guardar">Guardar cambios</string>

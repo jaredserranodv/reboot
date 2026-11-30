@@ -30,14 +30,22 @@
             android:layout_height="wrap_content"
             android:padding="24dp">
 
+            <TextView
+                android:id="@+id/tituloSeccionDatosTarjeta"
+                style="@style/Widget.Reboot.EncabezadoSeccion"
+                android:layout_marginTop="0dp"
+                android:text="@string/metodos_pago_seccion_datos_tarjeta"
+                app:layout_constraintTop_toTopOf="parent" />
+
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/contenedorNumero"
                 style="@style/Widget.Reboot.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
                 android:hint="@string/metodos_pago_campo_numero"
                 app:startIconDrawable="@drawable/ic_credit_card"
-                app:layout_constraintTop_toTopOf="parent">
+                app:layout_constraintTop_toBottomOf="@id/tituloSeccionDatosTarjeta">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/campoNumero"

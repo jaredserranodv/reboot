@@ -13,6 +13,7 @@ import com.buap.reboot.R
 import com.buap.reboot.databinding.FragmentEditarArticuloBinding
 import com.buap.reboot.dominio.modelo.Articulo
 import com.buap.reboot.dominio.modelo.EstadoArticulo
+import com.buap.reboot.dominio.modelo.fotoPrincipal
 import com.buap.reboot.presentacion.comun.FabricaViewModel
 import com.buap.reboot.presentacion.comun.FragmentBase
 import com.buap.reboot.presentacion.comun.cargarFotoArticulo
@@ -63,7 +64,7 @@ class EditarArticuloFragment :
                 precioTexto = binding.campoPrecio.text?.toString().orEmpty(),
                 estadoArticulo = EstadoArticulo.desdeEtiqueta(binding.campoEstado.text.toString()),
                 ciudad = binding.campoCiudad.text?.toString().orEmpty(),
-                rutaImagen = fotoSeleccionada?.toString()
+                nuevaFotoPrincipal = fotoSeleccionada?.toString()
             )
         }
 
@@ -102,6 +103,6 @@ class EditarArticuloFragment :
         if (binding.campoPrecio.text.isNullOrEmpty()) binding.campoPrecio.setText(articulo.precio.toString())
         if (binding.campoEstado.text.isNullOrEmpty()) binding.campoEstado.setText(articulo.estadoArticulo.etiqueta, false)
         if (binding.campoCiudad.text.isNullOrEmpty()) binding.campoCiudad.setText(articulo.ciudad)
-        if (fotoSeleccionada == null) binding.foto1.cargarFotoArticulo(articulo.rutaImagen)
+        if (fotoSeleccionada == null) binding.foto1.cargarFotoArticulo(articulo.fotoPrincipal)
     }
 }

@@ -29,14 +29,31 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-        <ImageView
-            android:id="@+id/imagenArticulo"
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/carruselImagenes"
             android:layout_width="match_parent"
-            android:layout_height="240dp"
-            android:background="@color/reboot_tarjeta"
-            android:contentDescription="@null"
-            android:scaleType="centerCrop"
+            android:layout_height="0dp"
+            app:layout_constraintDimensionRatio="4:3"
             app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/indicadorCarrusel"
+            style="@style/Widget.MaterialComponents.TabLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="24dp"
+            android:layout_marginBottom="8dp"
+            android:minHeight="0dp"
+            android:background="@android:color/transparent"
+            app:tabBackground="@drawable/selector_punto_carrusel"
+            app:tabGravity="center"
+            app:tabIndicatorHeight="0dp"
+            app:tabMaxWidth="12dp"
+            app:tabMinWidth="12dp"
+            app:tabPaddingStart="2dp"
+            app:tabPaddingEnd="2dp"
+            app:layout_constraintBottom_toBottomOf="@id/carruselImagenes"
+            app:layout_constraintEnd_toEndOf="@id/carruselImagenes"
+            app:layout_constraintStart_toStartOf="@id/carruselImagenes" />
 
         <TextView
             android:id="@+id/tituloArticulo"
@@ -47,7 +64,7 @@
             android:textSize="20sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/imagenArticulo"
+            app:layout_constraintTop_toBottomOf="@id/carruselImagenes"
             tools:text="Audifonos Sony WH-1000XM4" />
 
         <TextView

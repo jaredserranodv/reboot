@@ -1,7 +1,12 @@
 package com.buap.reboot
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import com.buap.reboot.databinding.ActivityMainBinding
@@ -13,6 +18,9 @@ class MainActivity : ActividadBase() {
     private var idTabActivo: Int = R.id.inicioFragment
 
     private val inyector: Inyector get() = (application as AplicacionReboot).inyector
+
+    private val solicitarPermisoNotificaciones =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { /* sin accion extra: si lo niega, las notificaciones de pedido simplemente no se muestran */ }
 
     private val navHostsPorPestana by lazy {
         mapOf(
@@ -28,6 +36,8 @@ class MainActivity : ActividadBase() {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        solicitarPermisoNotificacionesSiHaceFalta()
 
         val tabInicial = savedInstanceState?.getInt(ESTADO_TAB_ACTIVO) ?: R.id.inicioFragment
         idTabActivo = tabInicial
@@ -71,6 +81,15 @@ class MainActivity : ActividadBase() {
     override fun onResume() {
         super.onResume()
         actualizarBadgeCarrito()
+    }
+
+    private fun solicitarPermisoNotificacionesSiHaceFalta() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        val yaConcedido = ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) ==
+            PackageManager.PERMISSION_GRANTED
+        if (!yaConcedido) {
+            solicitarPermisoNotificaciones.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
     }
 
     fun actualizarBadgeCarrito() {
