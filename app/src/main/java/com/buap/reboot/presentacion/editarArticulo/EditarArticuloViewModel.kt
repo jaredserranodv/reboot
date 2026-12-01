@@ -1,5 +1,6 @@
 package com.buap.reboot.presentacion.editarArticulo
 
+import android.net.Uri
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -17,6 +18,13 @@ class EditarArticuloViewModel(
 
     private val _estado = MutableLiveData(EstadoEditarArticulo())
     val estado: LiveData<EstadoEditarArticulo> = _estado
+
+    private val _fotoSeleccionada = MutableLiveData<Uri?>(null)
+    val fotoSeleccionada: LiveData<Uri?> = _fotoSeleccionada
+
+    fun establecerFotoSeleccionada(uri: Uri) {
+        _fotoSeleccionada.value = uri
+    }
 
     fun cargar(idArticulo: Long) {
         when (val resultado = obtenerArticuloPorIdCasoUso.ejecutar(idArticulo)) {

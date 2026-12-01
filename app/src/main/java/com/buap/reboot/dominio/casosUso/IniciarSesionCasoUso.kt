@@ -5,6 +5,7 @@ import com.buap.reboot.dominio.repositorio.RepositorioSesion
 import com.buap.reboot.dominio.repositorio.RepositorioUsuarios
 import com.buap.reboot.nucleo.Resultado
 import com.buap.reboot.nucleo.Validadores
+import org.mindrot.jbcrypt.BCrypt
 
 class IniciarSesionCasoUso(
     private val repositorioUsuarios: RepositorioUsuarios,
@@ -17,8 +18,7 @@ class IniciarSesionCasoUso(
         val usuario = repositorioUsuarios.buscarPorCorreo(correo)
             ?: return Resultado.Error("No existe una cuenta con ese correo")
 
-        // TODO: comparar hash real una vez definido el algoritmo de hashing
-        if (usuario.contrasenaHash != contrasena) {
+        if (!BCrypt.checkpw(contrasena, usuario.contrasenaHash)) {
             return Resultado.Error("Contrasena incorrecta")
         }
 

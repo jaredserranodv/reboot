@@ -22,9 +22,8 @@
 
     <string name="recuperar_titulo">Recuperar contraseña</string>
     <string name="recuperar_paso1_titulo">Paso 1: tu correo</string>
-    <string name="recuperar_boton_enviar_codigo">Enviar código de verificación</string>
-    <string name="recuperar_paso2_titulo">Paso 2: verificación</string>
-    <string name="recuperar_campo_codigo">Código de verificación</string>
+    <string name="recuperar_boton_continuar">Continuar</string>
+    <string name="recuperar_paso2_titulo">Paso 2: pregunta de seguridad</string>
     <string name="recuperar_campo_respuesta">Respuesta de seguridad</string>
     <string name="recuperar_boton_verificar">Verificar</string>
     <string name="recuperar_paso3_titulo">Paso 3: nueva contraseña</string>
@@ -174,7 +173,7 @@
     <string name="carrito_boton_agregar">Agregar al carrito</string>
     <string name="carrito_articulo_agregado">Artículo agregado al carrito</string>
     <string name="carrito_compra_confirmada">Compra confirmada</string>
-    <string name="vender_fotos_titulo">Fotos (máximo 3)</string>
+    <string name="vender_fotos_titulo">Fotos (máximo 8)</string>
     <string name="vender_seccion_informacion">Información del artículo</string>
     <string name="vender_seccion_precio_ubicacion">Precio y ubicación</string>
     <string name="vender_campo_titulo">Título</string>

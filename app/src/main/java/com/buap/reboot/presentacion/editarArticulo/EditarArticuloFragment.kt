@@ -1,6 +1,5 @@
 package com.buap.reboot.presentacion.editarArticulo
 
-import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.ArrayAdapter
@@ -33,13 +32,11 @@ class EditarArticuloFragment :
     }
 
     private val idArticulo: Long get() = arguments?.getLong("idArticulo") ?: 0L
-    private var fotoSeleccionada: Uri? = null
 
     private val seleccionarImagen = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         if (uri != null) {
             requireContext().tomarPermisoPersistente(uri)
-            fotoSeleccionada = uri
-            binding.foto1.setImageURI(uri)
+            viewModel.establecerFotoSeleccionada(uri)
         }
     }
 
@@ -47,6 +44,10 @@ class EditarArticuloFragment :
         super.onViewCreated(view, savedInstanceState)
 
         binding.foto1.setOnClickListener { seleccionarImagen.launch("image/*") }
+
+        viewModel.fotoSeleccionada.observe(viewLifecycleOwner) { uri ->
+            if (uri != null) binding.foto1.setImageURI(uri)
+        }
 
         binding.campoCategoria.setAdapter(
             ArrayAdapter(requireContext(), android.R.layout.simple_list_item_1, resources.getStringArray(R.array.categorias_populares))
@@ -64,7 +65,7 @@ class EditarArticuloFragment :
                 precioTexto = binding.campoPrecio.text?.toString().orEmpty(),
                 estadoArticulo = EstadoArticulo.desdeEtiqueta(binding.campoEstado.text.toString()),
                 ciudad = binding.campoCiudad.text?.toString().orEmpty(),
-                nuevaFotoPrincipal = fotoSeleccionada?.toString()
+                nuevaFotoPrincipal = viewModel.fotoSeleccionada.value?.toString()
             )
         }
 
@@ -103,6 +104,6 @@ class EditarArticuloFragment :
         if (binding.campoPrecio.text.isNullOrEmpty()) binding.campoPrecio.setText(articulo.precio.toString())
         if (binding.campoEstado.text.isNullOrEmpty()) binding.campoEstado.setText(articulo.estadoArticulo.etiqueta, false)
         if (binding.campoCiudad.text.isNullOrEmpty()) binding.campoCiudad.setText(articulo.ciudad)
-        if (fotoSeleccionada == null) binding.foto1.cargarFotoArticulo(articulo.fotoPrincipal)
+        if (viewModel.fotoSeleccionada.value == null) binding.foto1.cargarFotoArticulo(articulo.fotoPrincipal)
     }
 }

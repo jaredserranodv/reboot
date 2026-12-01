@@ -13,30 +13,21 @@ class RecuperarContrasenaViewModel(
     private val _estado = MutableLiveData(EstadoRecuperarContrasena())
     val estado: LiveData<EstadoRecuperarContrasena> = _estado
 
-    /** Devuelve el mensaje con el codigo simulado para que la UI lo muestre en un Toast/Snackbar. */
-    fun enviarCodigo(correo: String): Resultado<String> {
+    fun solicitarPreguntaSeguridad(correo: String) {
         val actual = _estado.value ?: EstadoRecuperarContrasena()
-        _estado.value = actual.copy(cargando = true, error = null)
-
-        return when (val resultado = recuperarContrasenaCasoUso.solicitarCodigo(correo)) {
-            is Resultado.Exito -> {
-                _estado.value = EstadoRecuperarContrasena(
-                    paso = 2,
-                    correo = correo,
-                    preguntaSeguridad = resultado.datos.preguntaSeguridad
-                )
-                Resultado.Exito("Tu codigo de verificacion es ${resultado.datos.codigoGenerado}")
-            }
-            is Resultado.Error -> {
-                _estado.value = actual.copy(cargando = false, error = resultado.mensaje)
-                resultado
-            }
+        when (val resultado = recuperarContrasenaCasoUso.obtenerPreguntaSeguridad(correo)) {
+            is Resultado.Exito -> _estado.value = EstadoRecuperarContrasena(
+                paso = 2,
+                correo = correo,
+                preguntaSeguridad = resultado.datos
+            )
+            is Resultado.Error -> _estado.value = actual.copy(error = resultado.mensaje)
         }
     }
 
-    fun validarCodigo(codigoIngresado: String, respuestaSeguridad: String) {
+    fun validarRespuesta(respuestaSeguridad: String) {
         val actual = _estado.value ?: return
-        when (val resultado = recuperarContrasenaCasoUso.validarCodigoYPregunta(actual.correo, codigoIngresado, respuestaSeguridad)) {
+        when (val resultado = recuperarContrasenaCasoUso.validarRespuestaSeguridad(actual.correo, respuestaSeguridad)) {
             is Resultado.Exito -> _estado.value = actual.copy(paso = 3, error = null)
             is Resultado.Error -> _estado.value = actual.copy(error = resultado.mensaje)
         }

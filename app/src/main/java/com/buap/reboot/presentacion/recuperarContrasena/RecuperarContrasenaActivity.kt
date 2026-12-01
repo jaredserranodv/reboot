@@ -6,7 +6,6 @@ import android.widget.Toast
 import androidx.activity.viewModels
 import com.buap.reboot.AplicacionReboot
 import com.buap.reboot.databinding.ActivityRecuperarContrasenaBinding
-import com.buap.reboot.nucleo.Resultado
 import com.buap.reboot.presentacion.comun.ActividadBase
 import com.buap.reboot.presentacion.comun.FabricaViewModel
 
@@ -26,18 +25,12 @@ class RecuperarContrasenaActivity : ActividadBase() {
 
         binding.toolbar.setNavigationOnClickListener { finish() }
 
-        binding.botonEnviarCodigo.setOnClickListener {
-            when (val resultado = viewModel.enviarCodigo(binding.campoCorreo.text?.toString().orEmpty())) {
-                is Resultado.Exito -> Toast.makeText(this, resultado.datos, Toast.LENGTH_LONG).show()
-                is Resultado.Error -> Toast.makeText(this, resultado.mensaje, Toast.LENGTH_SHORT).show()
-            }
+        binding.botonContinuar.setOnClickListener {
+            viewModel.solicitarPreguntaSeguridad(binding.campoCorreo.text?.toString().orEmpty())
         }
 
         binding.botonVerificar.setOnClickListener {
-            viewModel.validarCodigo(
-                binding.campoCodigo.text?.toString().orEmpty(),
-                binding.campoRespuesta.text?.toString().orEmpty()
-            )
+            viewModel.validarRespuesta(binding.campoRespuesta.text?.toString().orEmpty())
         }
 
         binding.botonRestablecer.setOnClickListener {

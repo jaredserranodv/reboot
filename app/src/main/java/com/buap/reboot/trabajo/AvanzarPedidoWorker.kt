@@ -20,7 +20,6 @@ class AvanzarPedidoWorker(contexto: Context, parametros: WorkerParameters) : Cor
             is Resultado.Error -> Result.success() // ya estaba entregado o no existe: nada mas que hacer
             is Resultado.Exito -> {
                 val avance = resultado.datos
-                NotificacionesPedido.mostrar(applicationContext, idTransaccion, avance.nuevoEstado, avance.tituloArticulo)
                 if (!avance.esEstadoFinal) {
                     ProgramadorSeguimientoPedido.programarSiguienteAvance(applicationContext, idTransaccion)
                 }

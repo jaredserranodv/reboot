@@ -1,6 +1,5 @@
 package com.buap.reboot.presentacion.venderArticulo
 
-import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.ArrayAdapter
@@ -23,14 +22,18 @@ class VenderArticuloFragment :
         FabricaViewModel { VenderArticuloViewModel(inyector.publicarArticuloCasoUso, inyector.obtenerSesionActualCasoUso) }
     }
 
-    private val fotosSeleccionadas = arrayOfNulls<Uri>(3)
-    private var slotActivo = 0
+    private val vistasDeFoto by lazy {
+        listOf(
+            binding.foto1, binding.foto2, binding.foto3, binding.foto4,
+            binding.foto5, binding.foto6, binding.foto7, binding.foto8
+        )
+    }
 
     private val seleccionarImagen = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
-        if (uri != null) {
+        val indice = viewModel.slotActivo.value
+        if (uri != null && indice != null) {
             requireContext().tomarPermisoPersistente(uri)
-            fotosSeleccionadas[slotActivo] = uri
-            vistaDeFoto(slotActivo).mostrarFoto(uri)
+            viewModel.establecerFoto(indice, uri)
         }
     }
 
@@ -39,14 +42,19 @@ class VenderArticuloFragment :
 
         binding.foto1.esPrincipal = true
 
-        listOf(binding.foto1, binding.foto2, binding.foto3).forEachIndexed { indice, vista ->
+        vistasDeFoto.forEachIndexed { indice, vista ->
             vista.alHacerClic = {
-                slotActivo = indice
+                viewModel.seleccionarSlot(indice)
                 seleccionarImagen.launch("image/*")
             }
             vista.alQuitar = {
-                fotosSeleccionadas[indice] = null
-                vista.limpiar()
+                viewModel.quitarFoto(indice)
+            }
+        }
+
+        viewModel.fotosSeleccionadas.observe(viewLifecycleOwner) { fotos ->
+            fotos.forEachIndexed { indice, uri ->
+                if (uri != null) vistaDeFoto(indice).mostrarFoto(uri) else vistaDeFoto(indice).limpiar()
             }
         }
 
@@ -65,7 +73,7 @@ class VenderArticuloFragment :
                 precioTexto = binding.campoPrecio.text?.toString().orEmpty(),
                 estadoArticulo = EstadoArticulo.desdeEtiqueta(binding.campoEstado.text.toString()),
                 ciudad = binding.campoCiudad.text?.toString().orEmpty(),
-                rutasImagenes = fotosSeleccionadas.filterNotNull().map { it.toString() },
+                rutasImagenes = viewModel.fotosSeleccionadas.value.orEmpty().filterNotNull().map { it.toString() },
                 cantidadTexto = binding.campoCantidad.text?.toString().orEmpty()
             )
         }
@@ -88,9 +96,5 @@ class VenderArticuloFragment :
         }
     }
 
-    private fun vistaDeFoto(indice: Int): SelectorFotoView = when (indice) {
-        0 -> binding.foto1
-        1 -> binding.foto2
-        else -> binding.foto3
-    }
+    private fun vistaDeFoto(indice: Int): SelectorFotoView = vistasDeFoto[indice]
 }

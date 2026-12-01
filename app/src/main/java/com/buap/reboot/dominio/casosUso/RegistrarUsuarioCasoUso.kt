@@ -4,6 +4,7 @@ import com.buap.reboot.dominio.modelo.Usuario
 import com.buap.reboot.dominio.repositorio.RepositorioUsuarios
 import com.buap.reboot.nucleo.Resultado
 import com.buap.reboot.nucleo.Validadores
+import org.mindrot.jbcrypt.BCrypt
 
 class RegistrarUsuarioCasoUso(
     private val repositorioUsuarios: RepositorioUsuarios
@@ -40,13 +41,12 @@ class RegistrarUsuarioCasoUso(
             return Resultado.Error("Ya existe una cuenta con ese correo")
         }
 
-        // TODO: aplicar hashing real (ej. BCrypt) en vez de guardar la contrasena en texto plano
         val usuario = Usuario(
             id = 0,
             nombreCompleto = nombreCompleto.trim(),
             correo = correo.trim(),
             telefono = telefono,
-            contrasenaHash = contrasena,
+            contrasenaHash = BCrypt.hashpw(contrasena, BCrypt.gensalt()),
             preguntaSeguridad = preguntaSeguridad,
             respuestaSeguridad = respuestaSeguridad,
             fechaRegistro = fechaRegistro

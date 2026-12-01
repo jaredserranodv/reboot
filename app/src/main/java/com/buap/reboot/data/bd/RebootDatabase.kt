@@ -49,8 +49,6 @@ abstract class RebootDatabase : RoomDatabase() {
         fun obtenerInstancia(contexto: Context): RebootDatabase =
             instancia ?: synchronized(this) {
                 instancia ?: Room.databaseBuilder(contexto, RebootDatabase::class.java, NOMBRE_BD)
-                    // ponytail: sin backend ni usuarios reales todavia, destructiva es suficiente;
-                    // reemplazar por Migration real antes de un primer release.
                     .fallbackToDestructiveMigration(true)
                     .build()
                     .also { instancia = it }

@@ -39,8 +39,6 @@ fun detectarMarcaTarjeta(numero: String): MarcaTarjeta {
 
 fun EditText.textoSoloDigitos(): String = soloDigitos(text?.toString().orEmpty())
 
-// ponytail: el cursor salta al final tras reformatear; aceptable para escritura secuencial normal,
-// mejorar si se reporta friccion al editar un numero en medio del campo.
 private class MascaraTextWatcher(private val formatear: (String) -> String) : TextWatcher {
     private var autoformateando = false
 
