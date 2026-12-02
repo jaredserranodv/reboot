@@ -18,8 +18,27 @@ class IniciarSesionCasoUso(
         val usuario = repositorioUsuarios.buscarPorCorreo(correo)
             ?: return Resultado.Error("No existe una cuenta con ese correo")
 
-        if (!BCrypt.checkpw(contrasena, usuario.contrasenaHash)) {
-            return Resultado.Error("Contrasena incorrecta")
+        val hashGuardado = usuario.contrasenaHash
+        val esHashBcrypt = hashGuardado.startsWith("\$2a$") ||
+            hashGuardado.startsWith("\$2b$") ||
+            hashGuardado.startsWith("\$2y$")
+
+        if (!esHashBcrypt) {
+            // Cuentas creadas antes de migrar a hash: validar en texto plano una sola vez y rehashear.
+            if (hashGuardado != contrasena) {
+                return Resultado.Error("Contrasena incorrecta")
+            }
+            val nuevoHash = BCrypt.hashpw(contrasena, BCrypt.gensalt())
+            repositorioUsuarios.actualizarContrasena(usuario.id, nuevoHash)
+        } else {
+            val coincide = try {
+                BCrypt.checkpw(contrasena, hashGuardado)
+            } catch (e: IllegalArgumentException) {
+                false
+            }
+            if (!coincide) {
+                return Resultado.Error("Contrasena incorrecta")
+            }
         }
 
         repositorioSesion.iniciarSesion(usuario.id)
