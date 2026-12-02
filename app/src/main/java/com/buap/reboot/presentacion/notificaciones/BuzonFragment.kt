@@ -43,7 +43,5 @@ class BuzonFragment : FragmentBase<FragmentBuzonBinding>(FragmentBuzonBinding::i
             adapter.submitList(estado.notificaciones)
             binding.textoVacio.visibility = if (!estado.cargando && estado.notificaciones.isEmpty()) View.VISIBLE else View.GONE
         }
-
-        viewModel.cargar()
     }
 }

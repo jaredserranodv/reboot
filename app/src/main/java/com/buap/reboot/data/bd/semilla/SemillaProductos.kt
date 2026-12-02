@@ -1,6 +1,7 @@
 package com.buap.reboot.data.bd.semilla
 
 import android.content.Context
+import android.util.Log
 import com.buap.reboot.data.bd.entidades.ArticuloEntity
 import com.buap.reboot.data.bd.entidades.ResenaEntity
 import com.buap.reboot.data.bd.entidades.TransaccionEntity
@@ -33,6 +34,15 @@ private val COMPRADORES_SEMILLA = listOf(
     "Jorge Ramírez" to "jorge.ramirez",
     "Daniela Sánchez" to "daniela.sanchez",
     "Pedro Castillo" to "pedro.castillo"
+)
+
+/** Vendedores ficticios adicionales para que los 32 productos no queden todos bajo el mismo usuario. */
+private val VENDEDORES_SEMILLA = listOf(
+    "Mariana Flores" to "mariana.flores",
+    "Ricardo Ortiz" to "ricardo.ortiz",
+    "Sofía Vargas" to "sofia.vargas",
+    "Diego Morales" to "diego.morales",
+    "Valeria Reyes" to "valeria.reyes"
 )
 
 /** Reseña semilla ligada por indice de posicion dentro de products.json (0-based). */
@@ -77,8 +87,9 @@ suspend fun sembrarProductos(
         val json = contexto.assets.open(ARCHIVO_PRODUCTOS).bufferedReader().use { it.readText() }
         val productos = Gson().fromJson(json, Array<ProductJson>::class.java)
 
-        // ArticuloEntity exige un vendedor (FK id_vendedor); se crea uno generico para los productos semilla.
-        val idVendedor = usuarioDao.buscarPorCorreo(CORREO_VENDEDOR_SEMILLA)?.id
+        // ArticuloEntity exige un vendedor (FK id_vendedor); se crea uno generico ("Reboot") mas
+        // varios vendedores ficticios adicionales para repartir los productos entre varios usuarios.
+        val idVendedorSemilla = usuarioDao.buscarPorCorreo(CORREO_VENDEDOR_SEMILLA)?.id
             ?: usuarioDao.insertar(
                 UsuarioEntity(
                     nombreCompleto = "Reboot",
@@ -90,20 +101,23 @@ suspend fun sembrarProductos(
                     fechaRegistro = LocalDate.now().toString()
                 )
             )
+        val idsVendedores = listOf(idVendedorSemilla) + sembrarVendedores(usuarioDao)
 
         val idsCompradores = sembrarCompradores(usuarioDao)
 
         val fechaPublicacion = LocalDate.now().toString()
-        // Se guarda el id real (autogenerado) de cada articulo insertado, en el mismo orden del JSON,
-        // para poder ligar las reseñas semilla por indice de posicion.
-        val idsArticulos = productos.map { producto ->
+        // Se guarda el id real (autogenerado) de cada articulo insertado junto con su vendedor,
+        // en el mismo orden del JSON, para poder ligar las reseñas semilla por indice de posicion.
+        val articulosSembrados = productos.mapIndexed { indice, producto ->
             val rutasImagenes = (listOf(producto.imagenPrincipal) + producto.imagenesExtra)
                 .mapNotNull { resolverRutaDrawable(contexto, it) }
                 .joinToString(",")
+            // Se reparten los productos entre los vendedores en orden rotativo (~5-7 por vendedor).
+            val idVendedorArticulo = idsVendedores[indice % idsVendedores.size]
 
-            articuloDao.insertar(
+            val idArticulo = articuloDao.insertar(
                 ArticuloEntity(
-                    idVendedor = idVendedor,
+                    idVendedor = idVendedorArticulo,
                     titulo = producto.titulo,
                     descripcion = producto.descripcion,
                     categoria = producto.categoria,
@@ -114,9 +128,10 @@ suspend fun sembrarProductos(
                     rutasImagenes = rutasImagenes
                 )
             )
+            idArticulo to idVendedorArticulo
         }
 
-        sembrarResenas(idsArticulos, productos, idVendedor, idsCompradores, transaccionDao, resenaDao)
+        sembrarResenas(articulosSembrados, productos, idsCompradores, transaccionDao, resenaDao)
     }
 }
 
@@ -138,44 +153,74 @@ private suspend fun sembrarCompradores(usuarioDao: UsuarioDao): List<Long> =
             )
     }
 
+/** Crea los vendedores ficticios adicionales (si aun no existen) y devuelve sus ids. */
+private suspend fun sembrarVendedores(usuarioDao: UsuarioDao): List<Long> =
+    VENDEDORES_SEMILLA.map { (nombre, slugCorreo) ->
+        val correo = "$slugCorreo@reboot.local"
+        usuarioDao.buscarPorCorreo(correo)?.id
+            ?: usuarioDao.insertar(
+                UsuarioEntity(
+                    nombreCompleto = nombre,
+                    correo = correo,
+                    telefono = "0000000000",
+                    contrasenaHash = "",
+                    preguntaSeguridad = "",
+                    respuestaSeguridad = "",
+                    fechaRegistro = LocalDate.now().toString()
+                )
+            )
+    }
+
 /**
  * Cada reseña exige una transaccion ya "entregada" (ResenaEntity.idTransaccion es FK unica),
  * asi que primero se crea esa transaccion semilla y luego la reseña sobre ella.
  */
+// TODO: TransaccionEntity no tiene columna id_vendedor (solo id_articulo e id_comprador),
+// por lo que el vendedor de la transaccion queda implicito via ArticuloEntity.idVendedor.
+// Si en el futuro se agrega esa FK directa, habra que poblarla aqui con idVendedorArticulo.
 private suspend fun sembrarResenas(
-    idsArticulos: List<Long>,
+    articulosSembrados: List<Pair<Long, Long>>,
     productos: Array<ProductJson>,
-    idVendedor: Long,
     idsCompradores: List<Long>,
     transaccionDao: TransaccionDao,
     resenaDao: ResenaDao
 ) {
-    val fecha = LocalDate.now().toString()
+    val hoy = LocalDate.now()
     RESENAS_SEMILLA.forEachIndexed { posicion, resena ->
-        if (resena.indiceProducto >= idsArticulos.size) return@forEachIndexed
+        if (resena.indiceProducto >= articulosSembrados.size) return@forEachIndexed
+        val (idArticulo, idVendedorArticulo) = articulosSembrados[resena.indiceProducto]
+        // Los compradores y vendedores semilla son conjuntos de usuarios disjuntos (correos distintos),
+        // asi que idComprador nunca coincide con el idVendedorArticulo real del producto.
         val idComprador = idsCompradores[posicion % idsCompradores.size]
+
+        // Se reparte la fecha de la transaccion entre hace 2 y 3 meses (variando por posicion)
+        // para que no todas las compras semilla aparezcan el mismo dia.
+        val diasDesdeTransaccion = 60L + (posicion * 5) % 30
+        val fechaTransaccion = hoy.minusDays(diasDesdeTransaccion)
+        // La reseña se firma unos dias despues de recibida la transaccion.
+        val fechaResena = fechaTransaccion.plusDays(3)
 
         val idTransaccion = transaccionDao.insertar(
             TransaccionEntity(
-                idArticulo = idsArticulos[resena.indiceProducto],
+                idArticulo = idArticulo,
                 idComprador = idComprador,
                 totalPagado = productos[resena.indiceProducto].precio,
                 estado = "entregada",
-                fecha = fecha,
+                fecha = fechaTransaccion.toString(),
                 direccionEnvio = DIRECCION_ENVIO_POR_DEFECTO,
-                fechaEntregaEstimada = fecha
+                fechaEntregaEstimada = fechaTransaccion.toString()
             )
         )
 
         resenaDao.insertar(
             ResenaEntity(
                 idTransaccion = idTransaccion,
-                idVendedor = idVendedor,
+                idVendedor = idVendedorArticulo,
                 idComprador = idComprador,
                 calificacion = resena.calificacion,
                 comentario = resena.comentario,
                 recomendado = resena.calificacion >= 3,
-                fecha = fecha
+                fecha = fechaResena.toString()
             )
         )
     }
@@ -189,5 +234,6 @@ private suspend fun sembrarResenas(
 private fun resolverRutaDrawable(contexto: Context, nombreArchivo: String): String? {
     val nombre = nombreArchivo.substringBeforeLast(".")
     val idRecurso = contexto.resources.getIdentifier(nombre, "drawable", contexto.packageName)
+    Log.d("SemillaProductos", "getIdentifier(\"$nombre\", \"drawable\", ...) -> $idRecurso")
     return if (idRecurso != 0) "android.resource://${contexto.packageName}/$idRecurso" else null
 }

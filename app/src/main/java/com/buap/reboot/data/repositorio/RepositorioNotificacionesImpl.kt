@@ -1,5 +1,7 @@
 package com.buap.reboot.data.repositorio
 
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.map
 import com.buap.reboot.data.bd.entidades.NotificacionEntity
 import com.buap.reboot.data.dao.NotificacionDao
 import com.buap.reboot.dominio.modelo.Notificacion
@@ -8,8 +10,10 @@ import com.buap.reboot.dominio.repositorio.RepositorioNotificaciones
 
 class RepositorioNotificacionesImpl(private val notificacionDao: NotificacionDao) : RepositorioNotificaciones {
 
-    override fun obtenerPorUsuario(idUsuario: Long): List<Notificacion> =
-        enIO { notificacionDao.obtenerPorUsuario(idUsuario) }.map { it.aDominio() }
+    // LiveData respaldado por el invalidation tracker de Room: se re-emite solo cuando
+    // cambia la tabla notificaciones, sin necesidad de recargar la pantalla manualmente.
+    override fun observarPorUsuario(idUsuario: Long): LiveData<List<Notificacion>> =
+        notificacionDao.observarPorUsuario(idUsuario).map { lista -> lista.map { it.aDominio() } }
 
     override fun marcarComoLeida(idNotificacion: Long) {
         enIO { notificacionDao.marcarComoLeida(idNotificacion) }

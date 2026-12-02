@@ -5,6 +5,7 @@ import android.view.View
 import android.view.inputmethod.EditorInfo
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
+import androidx.navigation.navOptions
 import androidx.recyclerview.widget.GridLayoutManager
 import com.google.android.material.chip.Chip
 import com.buap.reboot.R
@@ -58,18 +59,26 @@ class BuscarFragment : FragmentBase<FragmentBuscarBinding>(FragmentBuscarBinding
 
     private fun irAResultadosPorCategoria(categoria: String) {
         viewModel.registrarBusqueda(categoria)
-        findNavController().navigate(
-            R.id.accion_buscar_a_resultados,
-            Bundle().apply { putString("categoria", categoria.trim()) }
-        )
+        navegarAResultados(Bundle().apply { putString("categoria", categoria.trim()) })
     }
 
     private fun buscar(texto: String) {
         if (texto.isBlank()) return
         viewModel.registrarBusqueda(texto)
+        navegarAResultados(Bundle().apply { putString("texto", texto) })
+    }
+
+    /**
+     * Se navega por id de destino (no por accion) porque esta pantalla tambien puede
+     * dispararse estando ya parado en resultadosBusquedaFragment (re-busqueda), y esa
+     * accion solo existe como salida de buscarFragment. El popUpTo inclusive reemplaza
+     * la instancia actual de resultados en vez de apilar una nueva.
+     */
+    private fun navegarAResultados(argumentos: Bundle) {
         findNavController().navigate(
-            R.id.accion_buscar_a_resultados,
-            Bundle().apply { putString("texto", texto) }
+            R.id.resultadosBusquedaFragment,
+            argumentos,
+            navOptions { popUpTo(R.id.resultadosBusquedaFragment) { inclusive = true } }
         )
     }
 

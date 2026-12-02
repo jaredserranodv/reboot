@@ -16,6 +16,8 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // Necesario para PhotoView (com.github.Baseflow:PhotoView), que no publica en Maven Central.
+        maven { url = uri("https://jitpack.io") }
     }
 }
 

@@ -10,10 +10,6 @@ import com.buap.reboot.data.bd.entidades.NotificacionEntity
 interface NotificacionDao {
 
     @Query("SELECT * FROM notificaciones WHERE id_usuario = :idUsuario ORDER BY fecha DESC")
-    suspend fun obtenerPorUsuario(idUsuario: Long): List<NotificacionEntity>
-
-    // Variante observable en vivo, lista para que el Buzon la observe directamente.
-    @Query("SELECT * FROM notificaciones WHERE id_usuario = :idUsuario ORDER BY fecha DESC")
     fun observarPorUsuario(idUsuario: Long): LiveData<List<NotificacionEntity>>
 
     @Query("UPDATE notificaciones SET leida = 1 WHERE id = :idNotificacion")
