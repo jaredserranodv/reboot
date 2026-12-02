@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.sqlite.db.SupportSQLiteDatabase
 import com.buap.reboot.data.bd.entidades.ArticuloEntity
 import com.buap.reboot.data.bd.entidades.CarritoEntity
 import com.buap.reboot.data.bd.entidades.DireccionEnvioEntity
@@ -12,6 +13,7 @@ import com.buap.reboot.data.bd.entidades.NotificacionEntity
 import com.buap.reboot.data.bd.entidades.ResenaEntity
 import com.buap.reboot.data.bd.entidades.TransaccionEntity
 import com.buap.reboot.data.bd.entidades.UsuarioEntity
+import com.buap.reboot.data.bd.semilla.sembrarProductos
 import com.buap.reboot.data.dao.ArticuloDao
 import com.buap.reboot.data.dao.CarritoDao
 import com.buap.reboot.data.dao.DireccionEnvioDao
@@ -20,6 +22,9 @@ import com.buap.reboot.data.dao.NotificacionDao
 import com.buap.reboot.data.dao.ResenaDao
 import com.buap.reboot.data.dao.TransaccionDao
 import com.buap.reboot.data.dao.UsuarioDao
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 @Database(
     entities = [
@@ -50,6 +55,19 @@ abstract class RebootDatabase : RoomDatabase() {
             instancia ?: synchronized(this) {
                 instancia ?: Room.databaseBuilder(contexto, RebootDatabase::class.java, NOMBRE_BD)
                     .fallbackToDestructiveMigration(true)
+                    .addCallback(object : RoomDatabase.Callback() {
+                        // Room abre la BD en diferido: para cuando esto se dispara, "instancia" ya
+                        // quedo asignada, asi que es seguro reobtenerla para llegar a los DAOs.
+                        override fun onCreate(db: SupportSQLiteDatabase) {
+                            super.onCreate(db)
+                            CoroutineScope(Dispatchers.IO).launch {
+                                val bd = obtenerInstancia(contexto)
+                                sembrarProductos(
+                                    contexto, bd.usuarioDao(), bd.articuloDao(), bd.transaccionDao(), bd.resenaDao()
+                                )
+                            }
+                        }
+                    })
                     .build()
                     .also { instancia = it }
             }

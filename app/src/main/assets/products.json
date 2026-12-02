@@ -1,0 +1,322 @@
+[
+  {
+    "id": 1,
+    "titulo": "iPhone 12 128GB",
+    "marca": "Apple",
+    "categoria": "Smartphones",
+    "precio": 6500,
+    "descripcion": "iPhone 12 de 128GB, batería al 85%. No tiene rayones ni golpes. Vendo porque me cambié a otro modelo, incluye cable original.",
+    "imagenPrincipal": "iphone_12.jpg",
+    "imagenesExtra": []
+  },
+  {
+    "id": 2,
+    "titulo": "iPhone 13 Pro 256GB",
+    "marca": "Apple",
+    "categoria": "Smartphones",
+    "precio": 11800,
+    "descripcion": "iPhone 13 Pro de 256GB, pantalla perfecta, batería al 91%. Incluye caja y cargador, poco uso.",
+    "imagenPrincipal": "iphone_13_pro.jpg",
+    "imagenesExtra": []
+  },
+  {
+    "id": 3,
+    "titulo": "Samsung Galaxy S21",
+    "marca": "Samsung",
+    "categoria": "Smartphones",
+    "precio": 5200,
+    "descripcion": "Galaxy S21 con protector de pantalla desde que lo compré. Un año de uso, todo funciona bien.",
+    "imagenPrincipal": "galaxy_s21.jpg",
+    "imagenesExtra": []
+  },
+  {
+    "id": 4,
+    "titulo": "Samsung Galaxy A54",
+    "marca": "Samsung",
+    "categoria": "Smartphones",
+    "precio": 4300,
+    "descripcion": "Galaxy A54 casi nuevo, 6 meses de uso. Se vende por cambio de equipo, sin ningún detalle.",
+    "imagenPrincipal": "galaxy_a54.jpg",
+    "imagenesExtra": ["galaxy_a54_2.jpg", "galaxy_a54_3.jpg"]
+  },
+  {
+    "id": 5,
+    "titulo": "Xiaomi Redmi Note 12",
+    "marca": "Xiaomi",
+    "categoria": "Smartphones",
+    "precio": 2800,
+    "descripcion": "Redmi Note 12 en buen estado, la batería dura todo el día. Se entrega con cargador.",
+    "imagenPrincipal": "redmi_note_12.jpg",
+    "imagenesExtra": ["redmi_note_12_2.jpg", "redmi_note_12_3.jpg"]
+  },
+  {
+    "id": 6,
+    "titulo": "Google Pixel 7",
+    "marca": "Google",
+    "categoria": "Smartphones",
+    "precio": 7000,
+    "descripcion": "Pixel 7, la cámara está impecable. Tiene mínimos detalles de uso normal, nada que afecte el funcionamiento.",
+    "imagenPrincipal": "pixel_7.jpg",
+    "imagenesExtra": ["pixel_7_2.jpg", "pixel_7_3.jpg"]
+  },
+  {
+    "id": 7,
+    "titulo": "Motorola Edge 40",
+    "marca": "Motorola",
+    "categoria": "Smartphones",
+    "precio": 4900,
+    "descripcion": "Motorola Edge 40 con poco uso, incluye funda. Lo vendo porque me lo regalaron duplicado.",
+    "imagenPrincipal": "moto_edge_40.jpg",
+    "imagenesExtra": ["moto_edge_40_2.jpg"]
+  },
+  {
+    "id": 8,
+    "titulo": "MacBook Air M1 2020",
+    "marca": "Apple",
+    "categoria": "Laptops",
+    "precio": 14500,
+    "descripcion": "MacBook Air M1 2020, 8GB/256GB. Batería al 90%, ideal para estudiantes. Se entrega con cargador original.",
+    "imagenPrincipal": "macbook_air_m1.jpg",
+    "imagenesExtra": ["macbook_air_m1_2.jpg", "macbook_air_m1_3.jpg"]
+  },
+  {
+    "id": 9,
+    "titulo": "MacBook Pro 13\" 2019",
+    "marca": "Apple",
+    "categoria": "Laptops",
+    "precio": 13000,
+    "descripcion": "MacBook Pro 13 pulgadas 2019 con procesador i5, funciona perfecto. La usaba para trabajo de oficina.",
+    "imagenPrincipal": "macbook_pro_13.jpg",
+    "imagenesExtra": ["macbook_pro_13_2.jpg", "macbook_pro_13_3.jpg"]
+  },
+  {
+    "id": 10,
+    "titulo": "Dell XPS 13",
+    "marca": "Dell",
+    "categoria": "Laptops",
+    "precio": 11200,
+    "descripcion": "Dell XPS 13 con i7 y 16GB de RAM, pantalla táctil. Excelente para diseño o programación.",
+    "imagenPrincipal": "dell_xps_13.jpg",
+    "imagenesExtra": ["dell_xps_13_2.jpg"]
+  },
+  {
+    "id": 11,
+    "titulo": "HP Pavilion Gaming 15",
+    "marca": "HP",
+    "categoria": "Laptops",
+    "precio": 9800,
+    "descripcion": "HP Pavilion Gaming 15 con GTX 1650, corre bien juegos ligeros. Se vende porque ya casi no la uso.",
+    "imagenPrincipal": "hp_pavilion_gaming.jpg",
+    "imagenesExtra": ["hp_pavilion_gaming_2.jpg"]
+  },
+  {
+    "id": 12,
+    "titulo": "Lenovo ThinkPad T480",
+    "marca": "Lenovo",
+    "categoria": "Laptops",
+    "precio": 6500,
+    "descripcion": "ThinkPad T480, bien cuidada, el teclado está en muy buen estado. Ideal para trabajo de oficina.",
+    "imagenPrincipal": "thinkpad_t480.jpg",
+    "imagenesExtra": ["thinkpad_t480_2.jpg"]
+  },
+  {
+    "id": 13,
+    "titulo": "iPad 9na generación",
+    "marca": "Apple",
+    "categoria": "Tablets",
+    "precio": 5800,
+    "descripcion": "iPad 9na generación de 64GB, incluye funda y Apple Pencil de primera generación. Casi no se usó.",
+    "imagenPrincipal": "ipad_9gen.jpg",
+    "imagenesExtra": ["ipad_9gen_2.jpg", "ipad_9gen_3.jpg"]
+  },
+  {
+    "id": 14,
+    "titulo": "Samsung Galaxy Tab S6 Lite",
+    "marca": "Samsung",
+    "categoria": "Tablets",
+    "precio": 4200,
+    "descripcion": "Galaxy Tab S6 Lite con su S Pen incluida, perfecta para tomar notas o ver series.",
+    "imagenPrincipal": "galaxy_tab_s6_lite.jpg",
+    "imagenesExtra": ["galaxy_tab_s6_lite_2.jpg", "galaxy_tab_s6_lite_3.jpg"]
+  },
+  {
+    "id": 15,
+    "titulo": "Lenovo Tab M10",
+    "marca": "Lenovo",
+    "categoria": "Tablets",
+    "precio": 2400,
+    "descripcion": "Lenovo Tab M10, muy buena para los niños o para streaming, la batería dura bastante.",
+    "imagenPrincipal": "lenovo_tab_m10.jpg",
+    "imagenesExtra": ["lenovo_tab_m10_2.jpg"]
+  },
+  {
+    "id": 16,
+    "titulo": "AirPods Pro 2da generación",
+    "marca": "Apple",
+    "categoria": "Audio",
+    "precio": 3200,
+    "descripcion": "AirPods Pro de segunda generación con estuche MagSafe, muy poco uso, se ven como nuevos.",
+    "imagenPrincipal": "airpods_pro_2.jpg",
+    "imagenesExtra": ["airpods_pro_2_2.jpg", "airpods_pro_2_3.jpg"]
+  },
+  {
+    "id": 17,
+    "titulo": "Sony WH-1000XM4",
+    "marca": "Sony",
+    "categoria": "Audio",
+    "precio": 3800,
+    "descripcion": "Audífonos Sony WH-1000XM4, cancelación de ruido excelente. Los usaba para el trabajo pero ya casi no los ocupo.",
+    "imagenPrincipal": "sony_wh1000xm4.jpg",
+    "imagenesExtra": ["sony_wh1000xm4_2.jpg", "sony_wh1000xm4_3.jpg"]
+  },
+  {
+    "id": 18,
+    "titulo": "JBL Flip 6",
+    "marca": "JBL",
+    "categoria": "Audio",
+    "precio": 1400,
+    "descripcion": "Bocina JBL Flip 6, resistente al agua, suena muy bien para fiestas o la playa.",
+    "imagenPrincipal": "jbl_flip_6.jpg",
+    "imagenesExtra": ["jbl_flip_6_3.jpg"]
+  },
+  {
+    "id": 19,
+    "titulo": "Bose QuietComfort 45",
+    "marca": "Bose",
+    "categoria": "Audio",
+    "precio": 4200,
+    "descripcion": "Audífonos Bose QuietComfort 45, se ven como nuevos, muy cómodos para viajes largos.",
+    "imagenPrincipal": "bose_qc45.jpg",
+    "imagenesExtra": []
+  },
+  {
+    "id": 20,
+    "titulo": "PlayStation 5",
+    "marca": "Sony",
+    "categoria": "Gaming",
+    "precio": 10500,
+    "descripcion": "PlayStation 5 edición estándar, incluye un control. Se vende con todos sus cables originales.",
+    "imagenPrincipal": "ps5.jpg",
+    "imagenesExtra": ["ps5_2.jpg"]
+  },
+  {
+    "id": 21,
+    "titulo": "Control DualSense PS5",
+    "marca": "Sony",
+    "categoria": "Gaming",
+    "precio": 1100,
+    "descripcion": "Control DualSense color blanco, en buen estado, los joysticks no tienen drift.",
+    "imagenPrincipal": "dualsense.jpg",
+    "imagenesExtra": ["dualsense_2.jpg"]
+  },
+  {
+    "id": 22,
+    "titulo": "Canon EOS Rebel T7",
+    "marca": "Canon",
+    "categoria": "Cámaras",
+    "precio": 7500,
+    "descripcion": "Cámara Canon EOS Rebel T7 con lente 18-55mm, poco uso, ideal para empezar en fotografía.",
+    "imagenPrincipal": "canon_t7.jpg",
+    "imagenesExtra": ["canon_t7_2.jpg"]
+  },
+  {
+    "id": 23,
+    "titulo": "GoPro Hero 10",
+    "marca": "GoPro",
+    "categoria": "Cámaras",
+    "precio": 5200,
+    "descripcion": "GoPro Hero 10 con varios accesorios de montaje, perfecta para videos de deportes o viajes.",
+    "imagenPrincipal": "gopro_hero10.jpg",
+    "imagenesExtra": ["gopro_hero10_2.jpg"]
+  },
+  {
+    "id": 24,
+    "titulo": "Apple Watch Series 8",
+    "marca": "Apple",
+    "categoria": "Smartwatches",
+    "precio": 5500,
+    "descripcion": "Apple Watch Series 8 de 41mm, incluye correa deportiva extra. Pantalla sin rayones.",
+    "imagenPrincipal": "apple_watch_s8.jpg",
+    "imagenesExtra": ["apple_watch_s8_2.jpg"]
+  },
+  {
+    "id": 25,
+    "titulo": "Samsung Galaxy Watch 5",
+    "marca": "Samsung",
+    "categoria": "Smartwatches",
+    "precio": 3400,
+    "descripcion": "Galaxy Watch 5, resistente al agua, poco uso, se vende con cargador.",
+    "imagenPrincipal": "galaxy_watch5.jpg",
+    "imagenesExtra": ["galaxy_watch5_2.jpg"]
+  },
+  {
+    "id": 26,
+    "titulo": "Teclado mecánico Logitech G413",
+    "marca": "Logitech",
+    "categoria": "Accesorios",
+    "precio": 1200,
+    "descripcion": "Teclado mecánico Logitech G413 con switches rojos, retroiluminado, muy buen estado.",
+    "imagenPrincipal": "logitech_g413.jpg",
+    "imagenesExtra": ["logitech_g413_2.jpg", "logitech_g413_3.jpg"]
+  },
+  {
+    "id": 27,
+    "titulo": "Mouse Logitech MX Master 3",
+    "marca": "Logitech",
+    "categoria": "Accesorios",
+    "precio": 1500,
+    "descripcion": "Mouse Logitech MX Master 3, muy ergonómico. Lo vendo porque me regalaron otro.",
+    "imagenPrincipal": "mx_master_3.jpg",
+    "imagenesExtra": ["mx_master_3_2.jpg", "mx_master_3_3.jpg", "mx_master_3_4.jpg"]
+  },
+  {
+    "id": 28,
+    "titulo": "Monitor LG 24\" Full HD",
+    "marca": "LG",
+    "categoria": "Accesorios",
+    "precio": 2800,
+    "descripcion": "Monitor LG de 24 pulgadas Full HD, 75Hz, sin pixeles muertos. Excelente para trabajo o juegos ligeros.",
+    "imagenPrincipal": "lg_monitor_24.jpg",
+    "imagenesExtra": []
+  },
+  {
+    "id": 29,
+    "titulo": "Cargador MagSafe original",
+    "marca": "Apple",
+    "categoria": "Accesorios",
+    "precio": 450,
+    "descripcion": "Cargador MagSafe original de Apple, funciona perfecto, lo tengo de sobra.",
+    "imagenPrincipal": "magsafe_charger.jpg",
+    "imagenesExtra": ["magsafe_charger_2.jpg"]
+  },
+  {
+    "id": 30,
+    "titulo": "Hub USB-C 7 en 1",
+    "marca": "Anker",
+    "categoria": "Accesorios",
+    "precio": 500,
+    "descripcion": "Hub USB-C Anker 7 en 1, como nuevo. Lo uso poco porque ya no tengo laptop con pocos puertos.",
+    "imagenPrincipal": "anker_hub.jpg",
+    "imagenesExtra": []
+  },
+  {
+    "id": 31,
+    "titulo": "Disco duro externo Seagate 2TB",
+    "marca": "Seagate",
+    "categoria": "Accesorios",
+    "precio": 900,
+    "descripcion": "Disco duro externo Seagate de 2TB, funciona muy bien, lo vendo porque ya no lo ocupo.",
+    "imagenPrincipal": "seagate_2tb.jpg",
+    "imagenesExtra": ["seagate_2tb_2.jpg", "seagate_2tb_3.jpg"]
+  },
+  {
+    "id": 32,
+    "titulo": "Webcam Logitech C920",
+    "marca": "Logitech",
+    "categoria": "Accesorios",
+    "precio": 1100,
+    "descripcion": "Webcam Logitech C920 en Full HD, ideal para streaming o videollamadas, muy poco uso.",
+    "imagenPrincipal": "logitech_c920.jpg",
+    "imagenesExtra": ["logitech_c920_2.jpg", "logitech_c920_3.jpg"]
+  }
+]
